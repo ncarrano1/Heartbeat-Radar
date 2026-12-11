@@ -1,14 +1,46 @@
 # Heartbeat Radar
 
-A 24 GHz radar board with custom patch antennas, intended to work as both a
-car speed gun (CW Doppler) and a single-person vital-signs sensor (breathing
-and heart rate).
+A 24 GHz continuous-wave radar board with custom patch antennas that measures
+one person's breathing and heart rate from 1 to 2 m away, without contact.
+
+## How it works
+
+The board transmits a steady 24 GHz tone and receives the reflection from the
+person's chest. Chest motion changes the path length, which shows up as a phase
+change in the received signal:
+
+$$\Delta\phi = \frac{4\pi\,\Delta x}{\lambda}$$
+
+A heartbeat moves the chest surface by roughly 0.3 mm, which is about 17 degrees
+of phase at 24 GHz. Breathing is 10 to 100 times larger. The receiver's I and Q
+outputs are digitised and the two motions are separated in software.
 
 ## Status
 
-Early antenna design. A single inset-fed patch has been drawn and simulated in
-Keysight ADS 2027 (Momentum Microwave). The transceiver chip, board stackup and
-array size are not chosen yet.
+Early design. Done so far:
+
+- A single inset-fed patch antenna has been drawn and simulated in Keysight
+  ADS 2027 (Momentum Microwave).
+- The transceiver has been chosen: Infineon BGT24LTR11N16 (1 TX, 1 RX, I/Q
+  outputs, single-ended 50 ohm RF pins, no PLL needed for CW operation).
+
+The project originally also covered a car speed gun. That was dropped to keep
+the scope on vital signs, which removes the need for large antenna arrays.
+
+## Design choices
+
+| Item | Choice | Reason |
+|---|---|---|
+| Frequency | 24.0 to 24.25 GHz ISM band | Unlicensed, and a PCB patch antenna is still practical |
+| Transceiver | Infineon BGT24LTR11N16 | In production, I/Q outputs, connects directly to a 50 ohm feed |
+| Antennas | One patch for transmit, one for receive | About 6 dBi each is ample at 1 to 2 m |
+| Baseband | DC-coupled I and Q, 0.1 to 3 Hz | Breathing and heartbeat sit in this band |
+
+A link budget at 1.5 m puts the chest reflection near -65 dBm with single
+patches and the heartbeat sideband about 16 dB below that, against thermal noise
+near -159 dBm in a 1 Hz bandwidth. Signal strength is therefore not the limit.
+The limits are transmit-to-receive leakage, low-frequency noise in the baseband,
+and separating the heartbeat from breathing.
 
 ## Single patch element
 
@@ -79,7 +111,12 @@ before use elsewhere.
 
 ## Next steps
 
-1. Choose the 24 GHz transceiver chip and run the link budget for both modes.
+1. Simulate a transmit and receive patch side by side and read the coupling
+   between them (S21) against spacing and orientation. Target 35 dB or better.
 2. Fix the board stackup with the fab.
-3. Design the patch array and feed network (about 18 dBi wanted for the speed gun).
-4. Simulate transmit and receive arrays together for isolation.
+3. Design the baseband: low-drift DC-coupled I/Q amplifiers, anti-alias filter,
+   high-resolution ADC, STM32.
+4. Develop the signal processing on an Infineon BGT24LTR11 evaluation kit while
+   the board is designed.
+5. Lay out the board in KiCad with two or three patch variants on the panel.
+6. Validate heart rate against a chest strap or pulse oximeter.
