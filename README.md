@@ -37,7 +37,9 @@ Simulated results at resonance:
 
 ### Layout
 
-![Patch layout](docs/images/01_patch_layout.png)
+Shown with the Momentum mesh overlaid.
+
+![Patch layout with mesh](docs/images/01_patch_layout.png)
 
 ### Substrate stack
 
