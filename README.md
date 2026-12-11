@@ -36,11 +36,10 @@ the scope on vital signs, which removes the need for large antenna arrays.
 | Antennas | One patch for transmit, one for receive | About 6 dBi each is ample at 1 to 2 m |
 | Baseband | DC-coupled I and Q, 0.1 to 3 Hz | Breathing and heartbeat sit in this band |
 
-A link budget at 1.5 m puts the chest reflection near -65 dBm with single
-patches and the heartbeat sideband about 16 dB below that, against thermal noise
-near -159 dBm in a 1 Hz bandwidth. Signal strength is therefore not the limit.
-The limits are transmit-to-receive leakage, low-frequency noise in the baseband,
-and separating the heartbeat from breathing.
+Signal strength is not the limit at this range. The limits are
+transmit-to-receive leakage, low-frequency noise in the baseband, and separating
+the heartbeat from breathing. The numbers are worked through in
+[Link budget](#link-budget) below.
 
 ## Single patch element
 
@@ -96,6 +95,126 @@ For comparison, the same structure at 20 GHz, away from resonance. The patch is
 barely excited and the feed line does most of the radiating.
 
 ![Off resonance at 20 GHz](docs/images/07_off_resonance_20GHz.png)
+
+## Link budget
+
+### From Friis to the radar equation
+
+The Friis equation gives the power received over a one-way link of length $R$:
+
+```math
+P_r = P_t \, G_t \, G_r \left( \frac{\lambda}{4 \pi R} \right)^2
+```
+
+A radar uses that path twice, with the target in the middle. Taking it in steps:
+
+1. Power density arriving at the target, from the transmit antenna:
+
+```math
+S_{target} = \frac{P_t \, G_t}{4 \pi R^2}
+```
+
+2. The target intercepts that density over its radar cross-section $\sigma$ and
+   re-radiates it:
+
+```math
+P_{refl} = S_{target} \, \sigma
+```
+
+3. Power density arriving back at the radar:
+
+```math
+S_{radar} = \frac{P_{refl}}{4 \pi R^2}
+```
+
+4. The receive antenna collects it over its effective aperture
+   $A_e = G_r \lambda^2 / 4\pi$:
+
+```math
+P_r = S_{radar} \, A_e = \frac{P_t \, G_t \, G_r \, \lambda^2 \, \sigma}{(4 \pi)^3 \, R^4}
+```
+
+This is the radar equation. It is two Friis links in series, which is why the
+received power falls as $R^4$ instead of $R^2$. In decibels, with a loss term
+$L$ for the feed lines:
+
+```math
+P_r = P_t + G_t + G_r + 20 \log_{10} \lambda + 10 \log_{10} \sigma - 30 \log_{10}(4\pi) - 40 \log_{10} R - L
+```
+
+### Chest reflection at 1.5 m
+
+| Term | Value | In dB | Source |
+|---|---|---|---|
+| Transmit power $P_t$ | 4 mW | +6.0 dBm | Assumed, middle of the chip's 2 to 10 dBm range |
+| Transmit gain $G_t$ | | +6.05 dBi | Simulated single patch |
+| Receive gain $G_r$ | | +6.05 dBi | Simulated single patch |
+| Wavelength $\lambda$ | 12.44 mm at 24.125 GHz | -38.11 dB | $20\log_{10}\lambda$, with $\lambda$ in metres |
+| Cross-section $\sigma$ | 0.5 m² | -3.01 dB | Assumed for a chest |
+| $(4\pi)^3$ | | -32.98 dB | |
+| Range $R$ | 1.5 m | -7.04 dB | $40\log_{10}R$ |
+| Feed loss $L$ | | -2.0 dB | Assumed, both directions combined |
+| **Received power $P_r$** | | **-65.0 dBm** | Sum of the rows above |
+
+### Heartbeat signal
+
+Chest motion $\Delta x$ phase-modulates the reflection. The peak phase deviation
+for a 0.3 mm heartbeat is
+
+```math
+\beta = \frac{4 \pi \, \Delta x}{\lambda} = \frac{4 \pi \times 0.3\ \text{mm}}{12.44\ \text{mm}} = 0.303\ \text{rad} \approx 17.4^\circ
+```
+
+For a small deviation, each modulation sideband has amplitude $\beta/2$ relative
+to the carrier:
+
+```math
+20 \log_{10} \left( \frac{\beta}{2} \right) = -16.4\ \text{dBc}
+```
+
+so the heartbeat component is about -65.0 - 16.4 = **-81.4 dBm**.
+
+Breathing moves the chest by several millimetres. At 4 mm the deviation is about
+4.0 rad, more than a full half-turn of phase, so the
+small-signal approximation does not hold for it. This is why the receiver needs
+both I and Q outputs: the phase has to be recovered with an arctangent, not read
+from one channel.
+
+### Noise floor and margin
+
+Thermal noise in a bandwidth $B$ with receiver noise figure $NF$:
+
+```math
+N = -174\ \text{dBm/Hz} + NF + 10 \log_{10} B
+```
+
+Using the datasheet's 10 dB noise figure plus a 5 dB allowance, and $B = 1$ Hz:
+
+```math
+N = -174 + 15 + 0 = -159\ \text{dBm}
+```
+
+```math
+\text{SNR} = -81.4 - (-159) \approx 78\ \text{dB}
+```
+
+That margin is against thermal noise only. It does not include flicker noise,
+which is far higher than thermal noise below a few hertz, or noise carried in by
+leakage. Even a 40 dB penalty from those would leave about 38 dB.
+
+### Why isolation matters more than gain
+
+With 35 dB of isolation between the transmit and receive patches, the leakage
+reaching the receiver is
+
+```math
+P_{leak} = P_t - 35 = -29\ \text{dBm}
+```
+
+which is about 36 dB stronger than the chest reflection. It shows up
+as a large DC offset on I and Q and brings the oscillator's phase noise with it.
+Adding antenna gain raises the wanted signal by a few dB. Improving isolation
+lowers the largest unwanted signal directly.
 
 ## Scripts
 
