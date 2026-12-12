@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "heartbeat_radar") (type "KiCad") (uri "${KIPRJMOD}/lib/heartbeat_radar.kicad_sym") (options "") (descr "Heartbeat Radar project symbols"))
+)
