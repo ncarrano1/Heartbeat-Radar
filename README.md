@@ -23,6 +23,8 @@ Early design. Done so far:
   ADS 2027 (Momentum Microwave).
 - The transceiver has been chosen: Infineon BGT24LTR11N16 (1 TX, 1 RX, I/Q
   outputs, single-ended 50 ohm RF pins, no PLL needed for CW operation).
+- A transmit and receive patch pair has been simulated for isolation. At
+  18 mm spacing the coupling is -44.7 dB.
 
 The project originally also covered a car speed gun. That was dropped to keep
 the scope on vital signs, which removes the need for large antenna arrays.
@@ -34,6 +36,7 @@ the scope on vital signs, which removes the need for large antenna arrays.
 | Frequency | 24.0 to 24.25 GHz ISM band | Unlicensed, and a PCB patch antenna is still practical |
 | Transceiver | Infineon BGT24LTR11N16 | In production, I/Q outputs, connects directly to a 50 ohm feed |
 | Antennas | One patch for transmit, one for receive | About 6 dBi each is ample at 1 to 2 m |
+| Patch spacing | 18 mm centre to centre | Gives about 45 dB of isolation with no extra structures |
 | Baseband | DC-coupled I and Q, 0.1 to 3 Hz | Breathing and heartbeat sit in this band |
 
 Signal strength is not the limit at this range. The limits are
@@ -95,6 +98,60 @@ For comparison, the same structure at 20 GHz, away from resonance. The patch is
 barely excited and the feed line does most of the radiating.
 
 ![Off resonance at 20 GHz](docs/images/07_off_resonance_20GHz.png)
+
+## Transmit and receive pair
+
+Two copies of the patch side by side, one port each, simulated in Momentum to
+find how much transmit power couples directly into the receive antenna (S21).
+
+| Configuration | S21 at 24.125 GHz | S11 at 24.125 GHz |
+|---|---|---|
+| 12 mm centre to centre | -35.1 dB | -18.8 dB |
+| 18 mm centre to centre | -44.7 dB | -18.8 dB |
+| 18 mm, with a grounded strip between the patches | -44.8 dB | -18.8 dB |
+
+Findings:
+
+- Both patches keep the single-patch resonance (24.2 GHz, about -32 dB), so
+  they behave as independent antennas at these spacings.
+- Coupling peaks at the patch resonance and falls to -45 dB or lower away from
+  it, so the patches themselves are the leakage path, not the feed lines.
+- Widening the spacing from 12 to 18 mm improved isolation by 9.6 dB. That is a
+  much steeper fall-off than far-field spreading, which points to near-field
+  coupling through the air above the board.
+- A 1 mm grounded strip with 11 vias between the patches changed S21 by 0.1 dB.
+  On a substrate this thin (about 2 % of a wavelength) very little power
+  travels inside the dielectric, so there is almost nothing for a via fence to
+  block. The strip is left off the design.
+
+The chosen layout is 18 mm spacing with no strip.
+
+### 12 mm spacing
+
+![Pair layout at 12 mm](docs/images/08_pair_layout_12mm.png)
+
+![Pair S-parameters at 12 mm](docs/images/09_pair_sparams_12mm.png)
+
+### 18 mm spacing
+
+![Pair layout at 18 mm](docs/images/10_pair_layout_18mm.png)
+
+![Pair S-parameters at 18 mm](docs/images/11_pair_sparams_18mm.png)
+
+### 18 mm spacing with a grounded strip
+
+The substrate gained a via mapping on the `hole` layer, from the conductor
+layer down to the ground plane.
+
+![Substrate stack with via](docs/images/12_substrate_with_via.png)
+
+The strip is 1 mm wide and 8 mm long, with eleven 0.3 mm vias at 0.75 mm pitch.
+
+![Pair layout with grounded strip](docs/images/13_pair_strip_layout.png)
+
+![Mesh with grounded strip and vias](docs/images/15_pair_strip_mesh.png)
+
+![Pair S-parameters with grounded strip](docs/images/14_pair_strip_sparams.png)
 
 ## Link budget
 
@@ -204,17 +261,19 @@ leakage. Even a 40 dB penalty from those would leave about 38 dB.
 
 ### Why isolation matters more than gain
 
-With 35 dB of isolation between the transmit and receive patches, the leakage
-reaching the receiver is
+With the simulated 44.7 dB of isolation between the transmit and receive
+patches, the leakage reaching the receiver is
 
 ```math
-P_{leak} = P_t - 35 = -29\ \text{dBm}
+P_{leak} = P_t - 44.7 = -38.7\ \text{dBm}
 ```
 
-which is about 36 dB stronger than the chest reflection. It shows up
-as a large DC offset on I and Q and brings the oscillator's phase noise with it.
-Adding antenna gain raises the wanted signal by a few dB. Improving isolation
-lowers the largest unwanted signal directly.
+which is about 26 dB stronger than the chest reflection. It shows up as a large
+DC offset on I and Q and brings the oscillator's phase noise with it. Adding
+antenna gain raises the wanted signal by a few dB. Improving isolation lowers
+the largest unwanted signal directly. Leakage inside the transceiver and
+between the feed lines near its pins is not included in this figure and may be
+larger than the antenna coupling.
 
 ## Scripts
 
@@ -230,8 +289,8 @@ before use elsewhere.
 
 ## Next steps
 
-1. Simulate a transmit and receive patch side by side and read the coupling
-   between them (S21) against spacing and orientation. Target 35 dB or better.
+1. Simulate the feed routing from the transceiver's pads out to the two
+   patches, where the lines run close together.
 2. Fix the board stackup with the fab.
 3. Design the baseband: low-drift DC-coupled I/Q amplifiers, anti-alias filter,
    high-resolution ADC, STM32.
