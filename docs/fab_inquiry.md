@@ -8,6 +8,27 @@ text under "Message to send".
 Nothing here has been confirmed by a fab. Every rule below is what the board
 was drawn to, not what a particular fab has agreed to build.
 
+## Outcome: PCBWay's reviewed price
+
+The files went to PCBWay for review on 2026-12-12: one board, the hybrid stack
+as drawn, with turnkey assembly. The reviewed price was seen on 2026-12-14.
+
+| Item | Reviewed price, 1 board | What the online calculator had shown |
+|---|---|---|
+| Bare board | **$1,306.42**, build time 13 to 14 days | No price, 8 to 9 days |
+| Assembly labour, turnkey | $29.00 | $88 |
+| Parts | Not yet priced | Not part of the calculator |
+
+- The board order is marked "Awaiting reply": PCBWay has issues to confirm
+  before it finishes the review, sent to Nick by email. They are not recorded
+  here, and the price could still change once they are settled.
+- For scale, the calculator priced the same board in plain FR-4 at $237.05 for
+  five. The Rogers hybrid stack is what drives the cost.
+- **Too expensive for this project, so the board was not ordered** (Nick,
+  2026-12-14). Nothing is paid until a price is accepted; the order sits
+  unconfirmed in Nick's PCBWay account. The cheaper routes are under
+  "Turnkey assembly and cheaper routes" below.
+
 ## The board
 
 | | |
@@ -208,16 +229,17 @@ price. Read from the vendors' sites on 2026-12-12.
 **PCBWay assembly.** Its assembly calculator, set to turnkey, 5 boards, top
 side only, 28 different parts, 67 placements, 2 leadless ICs, gives **$88 for
 labour** ($17.60 a board; $246 for 20). Parts, stencil and the boards are
-extra, and the figure is "subject to review". The board is ready for it: the
-position file is in `hardware/fab/`. A bill of materials file is still needed.
+extra, and the figure is "subject to review". The reviewed figure for one
+board came back at $29.00 (see "Outcome" above). The position file and the
+bill of materials are in `hardware/fab/`.
 
 **Routes, cheapest first:**
 
 | Route | Design change | What is known about cost |
 |---|---|---|
 | All FR-4, four layers, at a low-cost turnkey fab such as JLCPCB | The antennas, the 50 ohm lines and the matching structures are redesigned for FR-4. Infineon's reference no longer applies | Not priced. PCBWay's own FR-4 price for this board is $237 for 5, and low-cost fabs are well under that |
-| Hybrid as drawn, turnkey at PCBWay | None | Boards: unknown until reviewed, above $237 for 5. Assembly labour $88. Parts extra |
 | Two-layer RO4350B at JLCPCB | The whole board is redrawn on two layers; thinnest core is 0.51 mm, so the RF copper is redesigned too | Boards from $47. Whether JLCPCB assembles Rogers boards was not established |
+| Hybrid as drawn, turnkey at PCBWay | None | Reviewed: $1,306.42 for one bare board, plus $29 assembly labour. Parts extra. Too expensive |
 
 **What FR-4 costs in performance.** First-order reasoning, not simulated:
 

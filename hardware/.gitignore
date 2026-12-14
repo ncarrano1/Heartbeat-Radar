@@ -5,3 +5,6 @@
 fp-info-cache
 _autosave-*
 ~*
+
+# KiCad 10 local history, a git repository of its own
+.history/

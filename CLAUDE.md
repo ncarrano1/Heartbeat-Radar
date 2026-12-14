@@ -16,10 +16,13 @@ work done.
   differences from the schematic.
 - Both were drafted by script and checked only through KiCad's command-line
   tools (ERC, DRC, netlist export, plots). **Nick has not yet reviewed either
-  in the KiCad editors, and no fab has seen the design rules.** The RF copper
-  has not been simulated. See "Open before ordering".
-- **The next jobs are Nick's review, PCBWay's answer on price and rules
-  (submitted 2026-12-12), and one Momentum run of the final antenna copper.**
+  in the KiCad editors.** PCBWay has seen the files but has not confirmed the
+  stack or the rules. The RF copper has not been simulated. See "Open before ordering".
+- **PCBWay quoted the board as drawn at $1,306.42 for one bare board (seen
+  2026-12-14). Nick finds that too expensive and did not order it. The next
+  job is choosing a cheaper way to build it, which is Nick's decision; then
+  his review in KiCad and one Momentum run of the final antenna copper on
+  whatever substrate that settles.**
 - No hardware exists and no Infineon evaluation kit will be bought.
 - Antenna work was done in Keysight ADS 2027 (Momentum) in a Parallels
   Windows VM. It is paused until a KiCad layout exists.
@@ -93,6 +96,9 @@ module:
   replaces it with a fresh draft and discards anything edited in KiCad.** Do
   not use it once Nick has edited that file. `board.py --force` redraws the
   whole board: placement, RF copper, every track and via, and the planes.
+- KiCad 10 keeps a local history in `hardware/.history`, which is a git
+  repository of its own. It is in `hardware/.gitignore` and must not be
+  committed.
 - `board.py` holds the placement table and every route as coordinates in
   millimetres from the board's top-left corner. `board.py --pads U5 R4`
   prints pad positions, which is how routes were planned.
@@ -334,27 +340,25 @@ RF section:
 ## Open before ordering
 
 - Nick's review of the schematic and the board in KiCad.
-- A hybrid fab's answer on the stack and the rules above. `docs/fab_inquiry.md`
-  holds the stack, the rules, the questions and a message to send;
-  `hardware/fab/` holds the files to attach. **Nick submitted it to PCBWay
-  for review on 2026-12-12: 1 board, turnkey assembly.** The price had not
-  come back when this was written. The files PCBWay holds match the board as
-  it stood then, so any later board change means re-running `export_fab.py`
-  and sending PCBWay the new files.
-  PCBWay's site (read 2026-12-12) lists Rogers 4000 with FR-4 as a standard
-  combination and its published limits cover the board's rules, but its
-  calculator gives no instant price for high-frequency material: the price
-  comes after a file review. Its standard etching tolerance (+/-2.5 mil) is
-  about +/-450 MHz on the patch, so a tighter tolerance has to be asked for.
-  JLCPCB cannot build it: in a Q&A reply on its own site, dated December
-  2025, it says it cannot mix materials in one board. Multi-CB is the other
-  candidate found and has not been asked.
-- Where to build it. Nick wants turnkey assembly and a lower price than a
-  hybrid board (said 2026-12-12). The routes and what is known about their
-  cost are in `docs/fab_inquiry.md`. Not decided. Sunstone was checked the
-  same day and is not cheaper: its FR-4 price for this board is $1,330 for 5
-  against PCBWay's $237, and its via pad rules are coarser than the board's. An all-FR-4 board would
-  mean redesigning the antennas and matching structures.
+- A fab that can build it within budget. `docs/fab_inquiry.md` holds the
+  stack, the rules, the questions, what three fabs' sites showed and PCBWay's
+  quote; `hardware/fab/` holds the files. **PCBWay reviewed the hybrid board
+  as drawn (submitted 2026-12-12, price seen 2026-12-14): $1,306.42 for one
+  bare board, 13 to 14 days, plus $29 assembly labour before parts. Too
+  expensive for Nick, so it was not ordered.** PCBWay also sent questions by
+  email before finishing its review; they are not recorded here. The unpaid
+  order sits in Nick's PCBWay account. PCBWay's standard etching tolerance
+  (+/-2.5 mil) is about +/-450 MHz on the patch, so any fab has to be asked
+  for a tighter one. JLCPCB cannot build the hybrid: in a Q&A reply on its
+  own site, dated December 2025, it says it cannot mix materials in one
+  board. Multi-CB is the other hybrid candidate found and has not been asked.
+- Where to build it. Nick wants turnkey assembly at a price far below
+  PCBWay's hybrid quote (said 2026-12-12 and 2026-12-14). Not decided. The
+  routes and what is known about their cost are in `docs/fab_inquiry.md`.
+  Sunstone was checked on 2026-12-12 and is not cheaper: its FR-4 price for
+  this board is $1,330 for 5 against PCBWay's $237, and its via pad rules are
+  coarser than the board's. An all-FR-4 board would mean redesigning the
+  antennas and matching structures.
 - One Momentum simulation of the final copper: patches with their bent feeds,
   the matching structures and the stubs with their larger vias.
 - Whether the vias in the transceiver's exposed pad should be plugged.

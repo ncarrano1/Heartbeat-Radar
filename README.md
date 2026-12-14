@@ -25,7 +25,8 @@ Every block has a part chosen, and the schematic and the board are drawn. See
 
 ## Status
 
-Design complete on paper and out for a manufacturing review. Done so far:
+Design complete on paper. The board as drawn has been quoted and is too
+expensive to build, so the next step is a cheaper way to make it. Done so far:
 
 - A single inset-fed patch antenna has been drawn and simulated in Keysight
   ADS 2027 (Momentum Microwave).
@@ -48,9 +49,10 @@ Design complete on paper and out for a manufacturing review. Done so far:
   the ADC's digital lines no longer cross a gap in the supply layer.
 - Gerber and drill files, a position file and a bill of materials have been
   exported. See [Manufacturing](#manufacturing).
-- The board was submitted to PCBWay on 2026-12-12 for a price and a
-  design-rule review: one board, with turnkey assembly. The answer has not
-  come back.
+- PCBWay reviewed the board and quoted $1,306.42 for one bare board, with a
+  13 to 14 day build, plus $29 of assembly labour before parts. That is too
+  expensive for this project, so it was not ordered. See
+  [Manufacturing](#manufacturing).
 
 Nothing has been built or measured. No fab has yet confirmed the layer stack
 or the design rules, and the final antenna copper has not been simulated. All
@@ -646,20 +648,28 @@ rules, the questions for a fab, and what three fabs' sites show.
 
 | Fab | Can it build the hybrid stack | Price |
 |---|---|---|
-| PCBWay | Its site lists Rogers 4000 with FR-4 as a standard combination | By review. Assembly labour is $88. The same board in FR-4 is $237 for 5 |
+| PCBWay | Its site lists Rogers 4000 with FR-4 as a standard combination | Reviewed: $1,306.42 for one bare board, plus $29 assembly labour before parts. The same board in FR-4 is $237 for 5 |
 | Sunstone | Yes, by custom quote. Its published via pad rules are coarser than the board's | By review. The same board in FR-4 is $1,330 for 5 |
 | JLCPCB | No. Its Rogers boards are two-layer only | Not applicable |
 
-The board went to PCBWay for review on 2026-12-12. The main manufacturing risk
-is etching tolerance: PCBWay's standard tolerance on wide copper is about
-+/-0.064 mm, which on the 3.17 mm patch is roughly +/-450 MHz at 24 GHz, as
-much as the antenna's matched band. The request asks for +/-0.025 mm. That
-estimate is first-order, not simulated.
+The board went to PCBWay for review on 2026-12-12, with turnkey assembly, and
+came back at **$1,306.42 for one bare board**, 13 to 14 days. PCBWay also had
+questions to settle before finishing its review. That is too expensive for this
+project, so the board was not ordered. The Rogers hybrid stack is what drives
+the cost: PCBWay's calculator priced the same board in plain FR-4 at $237 for
+five. The cheaper routes, and what each would change in the design, are in
+[docs/fab_inquiry.md](docs/fab_inquiry.md).
+
+The main manufacturing risk at any fab is etching tolerance: PCBWay's standard
+tolerance on wide copper is about +/-0.064 mm, which on the 3.17 mm patch is
+roughly +/-450 MHz at 24 GHz, as much as the antenna's matched band. The
+request asked for +/-0.025 mm. That estimate is first-order, not simulated.
 
 Still open before ordering, in full in `CLAUDE.md`:
 
 - review of the layout by eye in KiCad,
-- PCBWay's answer on the stack, the rules and the price,
+- a way to build it within budget, since the hybrid stack as drawn is too
+  expensive,
 - one Momentum simulation of the final antenna copper, with its bent feeds
   and the stubs' larger vias.
 
@@ -704,9 +714,12 @@ it. They need KiCad 10's `kicad-cli`, at the path set in `sch_writer.py`.
 ## Next steps
 
 1. Review the schematic and the board in the KiCad editors.
-2. Act on PCBWay's review of the layer stack and the design rules, and
-   adjust the board to it.
-3. Simulate the final antenna copper, including the feed bends, in Momentum.
+2. Choose a cheaper way to build the board. The hybrid Rogers and FR-4 stack
+   as drawn was quoted at $1,306 for one board. The routes are in
+   [docs/fab_inquiry.md](docs/fab_inquiry.md). An all-FR-4 board is the
+   cheapest, but its antennas and matching structures have to be redesigned.
+3. Simulate the final antenna copper, including the feed bends, in Momentum,
+   on whichever substrate step 2 settles.
 4. Write a Python simulator of the I and Q signals, so the heart-rate
    algorithm can be developed before hardware exists.
 5. Decide whether to put two or three patch variants on the panel.
