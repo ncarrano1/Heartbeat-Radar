@@ -26,7 +26,7 @@ work done.
   at 24.09 GHz with a 667 MHz band, as predicted, for the assumed Er 4.3.
   Momentum also shows the FR-4 matching structures presenting the same
   impedance as Infineon's to within -30 dB, and gives the patch 3.11 dBi. The
-  final copper was run too: the whole TX path has 2.12 dBi and sits within
+  final copper was run too: the whole TX path has 2.14 dBi and sits within
   -13 dB of the target impedance across 24.0 to 24.25 GHz (best near 24.0),
   and TX to RX coupling is below -48 dB in band. No dimension was changed and
   the Momentum checks are done; the isolation stubs, the chip pads and the

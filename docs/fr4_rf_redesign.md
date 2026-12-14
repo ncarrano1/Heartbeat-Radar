@@ -356,11 +356,11 @@ The whole TX path, `fr4_final_tx`:
   doubt in Er, so nothing was changed. The comparison assumes the chip is matched
   to the load Infineon's structure presents, which is the premise of the whole
   method.
-- Far field at 24.1 GHz: gain 2.12 dBi, directivity 6.96 dBi, efficiency 32.8 %.
-  The patch alone gave 3.11 dBi, so the matching structure and the extra line
-  take 1.0 dB, which agrees with the 0.63 dB found for the structure plus about
-  4 mm more line. 24.125 GHz was in the sweep this time; 24.1 GHz was used to
-  match the earlier patch run, and the gain differs little between them.
+- Far field at 24.125 GHz: gain 2.14 dBi, directivity 6.99 dBi, efficiency
+  32.7 %. The patch alone gave 3.11 dBi at 24.1 GHz, so the matching structure
+  and the extra line take 1.0 dB, which agrees with the 0.63 dB found for the
+  structure plus about 4 mm more line. (At 24.1 GHz the same cell gave
+  2.12 dBi, so the choice of frequency hardly matters.)
 
 ![Far field of the whole TX path](images/43_fr4_final_tx_far_field.png)
 
@@ -379,8 +379,8 @@ Both paths, `fr4_final_pair`:
   -37.6 dB at 26.3 GHz.
 - The RX path at its chip end: 139 + 11j ohm at 24.125 GHz against a target of
   105 + 14j, a reflection of -17.0 dB, the same behaviour as TX.
-- With port 1 driven and the RX path present, the gain is 2.05 dBi, against
-  2.12 dBi alone. The second antenna barely disturbs the first.
+- With port 1 driven and the RX path present, the gain is 2.05 dBi at
+  24.1 GHz, against 2.12 dBi alone at the same frequency. The second antenna barely disturbs the first.
 
 ![Far field of the pair, port 1 driven](images/47_fr4_final_pair_far_field.png)
 

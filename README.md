@@ -59,7 +59,7 @@ version was too expensive to build. Done so far:
   assumed dielectric constant, and shows the FR-4 matching structures presenting
   the same impedance as Infineon's to within -30 dB. The FR-4 patch has 3.11 dBi
   of gain against 6.05 dBi on RO4350B. The final copper is simulated too: the
-  whole TX path has 2.12 dBi, and transmit to receive coupling is below -48 dB
+  whole TX path has 2.14 dBi, and transmit to receive coupling is below -48 dB
   in band. See [RF section on FR-4](docs/fr4_rf_redesign.md).
 
 Nothing has been built or measured. No fab has yet confirmed the layer stack
@@ -254,7 +254,7 @@ board can confirm.
 | -10 dB band | about 480 MHz | 667 MHz |
 | Patch gain | 6.05 dBi | 3.11 dBi |
 | Radiation efficiency | 75.5 % | 40.5 % |
-| Gain of the whole path, chip to air | not simulated | 2.12 dBi |
+| Gain of the whole path, chip to air | not simulated | 2.14 dBi |
 | Transmit to receive coupling in band | -44.7 dB (patches only) | below -48 dB (whole paths) |
 
 The FR-4 patch alone, return loss and far field at resonance:
