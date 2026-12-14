@@ -23,9 +23,11 @@ work done.
   (rev 0.1) at $1,306.42 for one bare board and Nick chose the FR-4 route. The
   RF copper has first-cut FR-4 dimensions from `scripts/kicad/rf_design.py`.
   On 2026-12-14 the test03 circuit check passed and Momentum put the FR-4 patch
-  at 24.09 GHz with a 667 MHz band, as predicted, for the assumed Er 4.3. Still
-  to run: the patch's far field, the matching structures and the final copper
-  in Momentum. **Next: Nick finishes the checks in `docs/fr4_rf_redesign.md`,
+  at 24.09 GHz with a 667 MHz band, as predicted, for the assumed Er 4.3.
+  Momentum also shows the FR-4 matching structures presenting the same
+  impedance as Infineon's to within -30 dB. No dimension was changed. Still to
+  run: the patch's far field and the final copper in Momentum; the isolation
+  stubs and the chip pad have no Momentum check. **Next: Nick finishes the checks in `docs/fr4_rf_redesign.md`,
   then reviews the board in KiCad, then orders from JLCPCB** (about $208 for 5 boards, 2 assembled). Rev 0.1 is in git
   history, last at commit 58dc7c7.
 - No hardware exists and no Infineon evaluation kit will be bought.

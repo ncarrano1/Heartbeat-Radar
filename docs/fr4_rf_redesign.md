@@ -244,6 +244,43 @@ the FR-4 one, both with 50 ohm ports at each end, and plot their S(1,1) on one
 Smith chart over 23.5 to 24.75 GHz. Same for RX. Overlapping traces mean the FR-4
 structure gives the chip the same load as Infineon's.
 
+**Result, 2026-12-14** (Momentum Microwave, adaptive 20 to 28 GHz, each cell with
+1 mm of 50 ohm line and 50 ohm ports; impedance seen at the chip end):
+
+| GHz | TX, RO4350B | TX, FR-4 | RX, RO4350B | RX, FR-4 |
+|---|---|---|---|---|
+| 24.000 | 98.6 - 14.6j | 100.8 - 9.6j | 104.1 + 9.5j | 104.3 + 15.7j |
+| 24.125 | 97.8 - 16.2j | 100.2 - 11.2j | 104.5 + 7.8j | 104.9 + 14.0j |
+| 24.250 | 97.0 - 17.6j | 99.5 - 12.8j | 104.7 + 6.1j | 105.4 + 12.3j |
+
+- A chip matched to Infineon's structure sees the FR-4 one as a reflection of
+  -31 dB (TX) and -30.5 dB (RX), and no worse than -30 dB anywhere from 20 to
+  28 GHz. That is 0.004 dB of loss. The FR-4 structures pass, with the steps and
+  tapers now solved by the field solver, and no dimension was changed.
+- The remaining difference is about +5j ohm, the same direction as the 2 % the
+  circuit check found, and too small to act on.
+- Loss inside the structure at 24.125 GHz: 0.39 dB on RO4350B against 0.63 dB on
+  FR-4 (TX), and 0.38 against 0.60 dB (RX). So FR-4 costs about 0.24 dB more in
+  each structure, which is inside the 0.7 dB per antenna allowed above.
+- These impedances differ from the circuit check's (113 + 1j for TX) because the
+  cells here include 1 mm of line and Momentum's own port reference. Only the
+  comparison between the two substrates carries meaning, and both were solved the
+  same way.
+- Not covered: the chip's pad and the two isolation stubs, which were not drawn
+  as Momentum cells.
+
+Momentum's plots, RO4350B then FR-4, for TX:
+
+![Infineon's TX structure on RO4350B](images/35_ro4350_match_tx_momentum.png)
+
+![TX structure on FR-4](images/36_fr4_match_tx_momentum.png)
+
+and for RX:
+
+![Infineon's RX structure on RO4350B](images/37_ro4350_match_rx_momentum.png)
+
+![RX structure on FR-4](images/38_fr4_match_rx_momentum.png)
+
 ### 4. Momentum: the final copper
 
 Once 2 and 3 are settled: the patch with its real feed, bend and line, as drawn on
