@@ -3,12 +3,12 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "24 GHz inset-fed patch on 0.254 mm RO4350B: 4.07 x 3.17 mm, inset 1.09 mm deep, 0.2 mm gaps, 0.54 mm feed. Origin at the patch centre, feed enters from +Y. The patch is bare copper (solder mask opened). Dimensions from the Momentum simulation in the README.")
+	(descr "24 GHz inset-fed patch on 0.2104 mm FR-4 (7628 prepreg, JLCPCB stack JLC04121H-7628, Er 4.3 assumed at 24 GHz): 3.82 x 2.96 mm, inset 0.87 mm deep, 0.2 mm gaps, 0.38 mm feed. Origin at the patch centre, feed enters from +Y. Solder mask opened over the patch. First-cut dimensions from scripts/kicad/rf_design.py, not yet checked in Momentum.")
 	(tags "antenna patch 24GHz")
 	(property "Reference" "REF**"
-		(at 0 -2.6 0)
+		(at 0 -2.48 0)
 		(layer "F.Fab")
-		(uuid "24c99479-11b2-43fc-b04f-7934091d1a16")
+		(uuid "7c22df41-16ec-494e-9075-423c140d6ad2")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -17,9 +17,9 @@
 		)
 	)
 	(property "Value" "Antenna_Patch_24GHz_Inset"
-		(at 0 3.2 0)
+		(at 0 3.08 0)
 		(layer "F.Fab")
-		(uuid "8f27b0c8-9424-486d-b974-70cba221ce35")
+		(uuid "af39d90c-e8d9-4682-9416-8fce742a6d80")
 		(effects
 			(font
 				(size 0.5 0.5)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "ffacfc16-a311-41f1-beec-64332ae9ecf7")
+		(uuid "07ed3182-db62-44e0-a5e4-cade609b1dec")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -42,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "cbf20325-e35b-435d-9d87-d025d111e16e")
+		(uuid "fa5182b8-48da-4e56-94b3-2f7beb6edd4f")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -52,19 +52,19 @@
 	(attr smd exclude_from_pos_files exclude_from_bom)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
-		(start -3.035 -2.585)
-		(end 3.035 2.585)
+		(start -2.91 -2.48)
+		(end 2.91 2.48)
 		(stroke
 			(width 0.05)
 			(type solid)
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "cb87fd7c-536b-4225-8f86-119e718e4162")
+		(uuid "9f74576d-585b-421f-8f0c-c39afaf19e47")
 	)
 	(pad "1" smd custom
-		(at 0 1.335)
-		(size 0.5 0.5)
+		(at 0 1.31)
+		(size 0.34 0.34)
 		(layers "F.Cu" "F.Mask")
 		(options
 			(clearance outline)
@@ -73,14 +73,14 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy -2.035 -2.92) (xy 2.035 -2.92) (xy 2.035 0.25) (xy 0.47 0.25) (xy 0.47 -0.84) (xy 0.27 -0.84)
-					(xy 0.27 0.25) (xy -0.27 0.25) (xy -0.27 -0.84) (xy -0.47 -0.84) (xy -0.47 0.25) (xy -2.035 0.25)
+					(xy -1.91 -2.79) (xy 1.91 -2.79) (xy 1.91 0.17) (xy 0.39 0.17) (xy 0.39 -0.7) (xy 0.19 -0.7) (xy 0.19 0.17)
+					(xy -0.19 0.17) (xy -0.19 -0.7) (xy -0.39 -0.7) (xy -0.39 0.17) (xy -1.91 0.17)
 				)
 				(width 0)
 				(fill yes)
 			)
 		)
-		(uuid "c8554f5d-d334-40ac-88f3-24f17d3a7a3d")
+		(uuid "30c6cf31-1d61-428c-82fc-168c4c0a29ae")
 	)
 	(embedded_fonts no)
 )

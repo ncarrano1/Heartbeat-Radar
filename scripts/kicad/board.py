@@ -6,14 +6,17 @@ Without --force an existing board is left alone and only checked with KiCad's
 DRC, including the comparison against the schematic. --force redraws the whole
 board from this file and discards anything edited in KiCad.
 
-Layers:  F.Cu    parts, RF, most signals      (0.254 mm RO4350B below it)
+Layers:  F.Cu    parts, RF, most signals      (0.2104 mm FR-4 below it)
          In1.Cu  solid ground
          In2.Cu  supply rails
          B.Cu    ground, and the tracks that have to cross something
 """
+import math
 import sys
 from board_tools import Board, PCB, drc
 from board_tools_lite import BOARD_SIZE
+from rf_design import DESIGN as RF       # first-cut FR-4 dimensions of the RF copper (rev 0.2)
+import patch_footprint
 
 
 def report():
@@ -33,16 +36,20 @@ if PCB.exists() and "(footprint" in PCB.read_text() and "--force" not in sys.arg
     sys.exit(1 if report() else 0)
 
 W, H = BOARD_SIZE                  # 45 x 57.5 mm: the height puts the USB-C connector's face flush with the bottom edge
+# JLCPCB's standard four-layer stack JLC04121H-7628: 7628 prepreg under each outer layer, 0.5 oz
+# inner copper, a 0.6 mm core. 1.1212 mm in all. Er as JLCPCB gives it; the RF design assumes 4.3
+# at 24 GHz (rf_design.py).
+THICKNESS = 0.035 + 0.2104 + 0.0152 + 0.6 + 0.0152 + 0.2104 + 0.035
 STACKUP = '''		(stackup
 			(layer "F.SilkS" (type "Top Silk Screen"))
 			(layer "F.Paste" (type "Top Solder Paste"))
 			(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))
 			(layer "F.Cu" (type "copper") (thickness 0.035))
-			(layer "dielectric 1" (type "core") (thickness 0.254) (material "RO4350B") (epsilon_r 3.66) (loss_tangent 0.0037))
-			(layer "In1.Cu" (type "copper") (thickness 0.035))
-			(layer "dielectric 2" (type "prepreg") (thickness 0.5) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
-			(layer "In2.Cu" (type "copper") (thickness 0.035))
-			(layer "dielectric 3" (type "core") (thickness 0.25) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
+			(layer "dielectric 1" (type "prepreg") (thickness 0.2104) (material "FR4") (epsilon_r 4.4) (loss_tangent 0.02))
+			(layer "In1.Cu" (type "copper") (thickness 0.0152))
+			(layer "dielectric 2" (type "core") (thickness 0.6) (material "FR4") (epsilon_r 4.6) (loss_tangent 0.02))
+			(layer "In2.Cu" (type "copper") (thickness 0.0152))
+			(layer "dielectric 3" (type "prepreg") (thickness 0.2104) (material "FR4") (epsilon_r 4.4) (loss_tangent 0.02))
 			(layer "B.Cu" (type "copper") (thickness 0.035))
 			(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))
 			(layer "B.Paste" (type "Bottom Solder Paste"))
@@ -52,8 +59,9 @@ STACKUP = '''		(stackup
 		)
 '''
 
-b = Board(W, H)
-b.rules(classes={"Power": (0.15, 0.4), "RF": (0.15, 0.52)},
+patch_footprint.write()                  # the patch footprint follows rf_design.py too
+b = Board(W, H, THICKNESS)
+b.rules(classes={"Power": (0.15, 0.4), "RF": (0.15, RF["w50"])},
         members={"Power": ["+5V", "+3V3_RF", "+3V3_A", "+3V3_D", "VBUS", "GND", "VCC_DIV", "VDDA"],
                  "RF": ["RF_TX", "RF_RX"]})
 b.outline(radius=4.0)                    # corners rounded about the mounting holes, which are 4 mm in
@@ -62,9 +70,10 @@ for i, (x, y) in enumerate([(4, 4), (W - 4, 4), (4, H - 4), (W - 4, H - 4)], 1):
 
 # ---- placement ---------------------------------------------------------------
 CX, CY = 22.5, 17.0                      # transceiver centre; patches 9 mm either side
+Y_PATCH = CY - 4.0 - RF["patch"]["L"] / 2  # each patch's near edge 4.0 mm from the line it comes off
 PLACE = {
     # RF: transceiver turned 180 degrees so RX is on the left, TX on the right, IF pins face down
-    "U5": (CX, CY, 180), "AE2": (CX - 9, 11.415, 0), "AE1": (CX + 9, 11.415, 0),
+    "U5": (CX, CY, 180), "AE2": (CX - 9, Y_PATCH, 0), "AE1": (CX + 9, Y_PATCH, 0),
     # above the transceiver: supply decoupling, tuning links (R4 and R5 share the V_TUNE pad)
     "C9": (20.7, 14.3, "E"), "R4": (23.2, 13.5, "E"), "R5": (24.85, 13.5, "E"), "C11": (24.025, 11.8, "S"),
     "R3": (25.4, 15.1, "W"), "TP6": (21.4, 11.5, 0),
@@ -108,37 +117,55 @@ assert not missing, f"not placed: {missing}"
 
 
 # ==== RF copper ================================================================
-# Infineon's matching structures (UG133248 Fig. 13) as copper shapes. The chip is
-# turned 180 degrees, so RX runs to the left and TX to the right. Each shape starts
-# 1.20 mm from the chip centre, where the outer edge of Infineon's 0.3 mm pad is.
+# Infineon's matching structures (UG133248 Fig. 13) and isolation stubs (Fig. 17), moved from
+# 0.254 mm RO4350B to 0.2104 mm FR-4 by keeping each section's impedance and electrical length,
+# and patches sized for FR-4: all from rf_design.py, first cut, not yet checked in Momentum.
+# The chip is turned 180 degrees, so RX runs to the left and TX to the right. Each structure
+# starts 1.20 mm from the chip centre, where the outer edge of Infineon's 0.3 mm pad is; from
+# 0.925 mm (inside the chip's pad) to there it keeps the taper's starting width.
 SMALL = dict(size=0.4, drill=0.2)        # the smallest through via, used around the transceiver
 Y = CY
-b.poly("U5.3", [(CX - 0.925, Y - .15), (CX - 0.925, Y + .15), (CX - 1.20, Y + .15), (CX - 2.15, Y + .30),
-                (CX - 3.25, Y + .30), (CX - 3.25, Y + .55), (CX - 4.55, Y + .55), (CX - 4.55, Y - .55),
-                (CX - 3.25, Y - .55), (CX - 3.25, Y - .30), (CX - 2.15, Y - .30), (CX - 1.20, Y - .15)])
-b.poly("U5.11", [(CX + 0.925, Y - .15), (CX + 1.20, Y - .15), (CX + 2.15, Y - .30), (CX + 3.45, Y - .30),
-                 (CX + 3.45, Y - .55), (CX + 4.74, Y - .55), (CX + 4.74, Y + .55), (CX + 3.45, Y + .55),
-                 (CX + 3.45, Y + .30), (CX + 2.15, Y + .30), (CX + 1.20, Y + .15), (CX + 0.925, Y + .15)])
-# 50 ohm lines, 0.52 mm, with a mitred corner where each turns up to its patch.
-W50, H50 = 0.52, 0.26
-for sgn, pin, ant in ((-1, "U5.3", "AE2.1"), (+1, "U5.11", "AE1.1")):
+X_LAND = 1.20
+
+
+def match_outline(sgn, sections):
+    """Outline of a matching structure leaving the chip towards sgn (+1 right, -1 left), and where it ends."""
+    lt, w0, w1 = RF["taper"]
+    top = [(0.925, w0 / 2), (X_LAND, w0 / 2), (X_LAND + lt, w1 / 2)]
+    x = X_LAND + lt
+    for l, w in sections:
+        if abs(top[-1][1] - w / 2) > 1e-9:
+            top.append((x, w / 2))
+        x += l
+        top.append((x, w / 2))
+    pts = top + [(px, -hy) for px, hy in reversed(top)]
+    return [(round(CX + sgn * px, 4), round(Y + hy, 4)) for px, hy in pts], x
+
+
+# 50 ohm lines, with a mitred corner where each turns up to its patch (Douville and James).
+W50 = RF["w50"]
+h50 = W50 / 2
+leg = 2 * (0.52 + 0.65 * math.exp(-1.35 * W50 / RF["substrate"]["h"])) * W50   # cut along each outer edge
+for sgn, pin, ant, side in ((-1, "U5.3", "AE2.1", "RX"), (+1, "U5.11", "AE1.1", "TX")):
+    outline, x_end = match_outline(sgn, RF["match"][side])
+    b.poly(pin, outline)
     xa = CX + sgn * 9.0                                   # patch axis
-    x_match = CX + sgn * (4.55 if sgn < 0 else 4.74)      # end of the matching structure
-    b.track(pin, [(x_match - sgn * 0.1, Y), (xa - sgn * 0.6, Y)], W50)
-    b.poly(pin, [(xa - sgn * 0.7, Y - H50), (xa - sgn * H50, Y - H50), (xa - sgn * H50, Y - 0.7),
-                 (xa + sgn * H50, Y - 0.7), (xa + sgn * H50, Y - 0.323), (xa - sgn * 0.323, Y + H50),
-                 (xa - sgn * 0.7, Y + H50)])
+    b.track(pin, [(CX + sgn * (x_end - 0.1), Y), (xa - sgn * 0.6, Y)], W50)
+    b.poly(pin, [(xa - sgn * 0.7, Y - h50), (xa - sgn * h50, Y - h50), (xa - sgn * h50, Y - 0.7),
+                 (xa + sgn * h50, Y - 0.7), (xa + sgn * h50, round(Y + h50 - leg, 4)),
+                 (round(xa + sgn * (h50 - leg), 4), Y + h50), (xa - sgn * 0.7, Y + h50)])
     b.track(pin, [(xa, Y - 0.6), ant], W50)
 
-# Isolation stubs at the two ground pins beside TX (UG133248 Fig. 17): a grounded
-# line 0.34 mm wide and 1.75 mm long, leaving the pad at 19.65 degrees. Drawn in
-# Infineon's frame and then turned onto the pad.
-import math
+# Isolation stubs at the two ground pins beside TX (UG133248 Fig. 17): a grounded line leaving
+# the pad at 19.65 degrees, drawn in Infineon's frame and then turned onto the pad. The pad
+# end (SQ) keeps Infineon's shape; the line's width and length are the FR-4 ones.
 TH = math.atan2(0.10, 0.28)
 PADC = (0.351, 0.281)                                     # centre of the 0.3 mm pad in Infineon's drawing
 SQ = [(0.26, 0.09), (0.26 + 0.3 * math.cos(TH), 0.09 + 0.3 * math.sin(TH)),
       (0.16 + 0.3 * math.cos(TH), 0.37 + 0.3 * math.sin(TH)), (0.16, 0.37)]
-STUB = [(-1.75, 0.0), (0.0, 0.0)] + SQ + [(0.0, 0.34), (-1.75, 0.34)]
+YS = 0.17                                                 # the stub's axis, where its via sits
+LS, WS = RF["stub"]["l"], RF["stub"]["w"]
+STUB = [(-LS, YS - WS / 2), (0.0, YS - WS / 2)] + SQ + [(0.0, YS + WS / 2), (-LS, YS + WS / 2)]
 def stub_point(p, pad, up):
     x, y = p[0] - PADC[0], p[1] - PADC[1]
     vx = x * math.cos(-TH) - y * math.sin(-TH); vy = x * math.sin(-TH) + y * math.cos(-TH)
@@ -146,7 +173,7 @@ def stub_point(p, pad, up):
     return (round(px - vx, 4), round(py + (-vy if up else vy), 4))
 for pad, up in (("U5.12", True), ("U5.10", False)):
     b.poly(pad, [stub_point(q, pad, up) for q in STUB])
-    b.via(pad, stub_point((-1.75, 0.17), pad, up), **SMALL)
+    b.via(pad, stub_point((-LS, YS), pad, up), **SMALL)
 
 # Ground for the transceiver: four vias in the exposed pad, one beside each RX-side ground pin.
 for dx in (-0.375, 0.375):
@@ -223,8 +250,7 @@ b.track("R6.2", ["R6.2", "C12.1", "R7.1"], T)
 b.stub_via("C12.2", -0.95, 0.0, P)
 b.track("R7.2", ["R7.2", (24.18, 31.75)], T); b.via("R7.2", (24.18, 31.75), **SMALL)
 # The crossing is kept away from the matching structure: it passes at a right angle under the
-# plain 50 ohm line, 2.2 mm beyond the end of the last matching section and 1.4 mm before the
-# corner. A ground via on each side of the track, 0.9 mm above and below the line, ties In1
+# plain 50 ohm line, past the end of the last matching section and 1.4 mm before the corner. A ground via on each side of the track, 0.9 mm above and below the line, ties In1
 # and the bottom ground together there.
 XC = 29.4
 b.track("R7.2", [(24.18, 31.75), (24.18, 27.82), (XC, 22.6), (XC, 14.7), (27.9, 14.7), (27.2, 14.0), (27.2, 13.5)], T, "B")
@@ -418,7 +444,7 @@ LABELS = {"TP1": ("5V", 0.0, -1.3), "TP2": ("3V3RF", -0.5, 1.35), "TP3": ("3V3A"
 for tp, (text, dx, dy) in LABELS.items():
     x, y = b.pad(tp + ".1")
     b.text(text, x + dx, y + dy, 0.8)
-b.text("Heartbeat Radar  rev 0.1", W / 2, 2.4, 1.0)
+b.text("Heartbeat Radar  rev 0.2", W / 2, 2.4, 1.0)
 b.text("SWD", 39.3, 39.6, 0.8)
 
 if "--pads" in sys.argv:                 # print pad positions, for planning the routing

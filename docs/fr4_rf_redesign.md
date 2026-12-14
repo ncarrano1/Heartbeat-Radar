@@ -1,0 +1,181 @@
+# RF section on FR-4 (rev 0.2)
+
+Rev 0.1 put the antennas on a 0.254 mm Rogers RO4350B layer, because Infineon's
+matching structures are drawn for that material. A hybrid Rogers and FR-4 board
+was quoted at $1,306 for one bare board, so rev 0.2 moves the whole board to
+JLCPCB's standard four-layer FR-4 stack, estimated at about $208 for five boards
+with two assembled (see [fab_inquiry.md](fab_inquiry.md)).
+
+Only the RF copper changes: the two patches, the 50 ohm lines, the matching
+structures and the isolation stubs. Placement and routing stay as they were.
+
+**Status: first cut. Nothing here is verified.** The dimensions come from
+closed-form models in `scripts/kicad/rf_design.py`. They need the checks at the
+end of this page before boards are ordered.
+
+## The stack
+
+JLCPCB's JLC04121H-7628, 1.12 mm in all:
+
+| Layer | Material | Thickness |
+|---|---|---|
+| L1, top copper | Parts, antennas, lines | 35 µm |
+| Prepreg | FR-4, 7628 glass | 0.2104 mm |
+| L2, ground | | 15 µm |
+| Core | FR-4 | 0.6 mm |
+| L3, supplies | | 15 µm |
+| Prepreg | FR-4, 7628 glass | 0.2104 mm |
+| L4, bottom copper | | 35 µm |
+
+Only the 0.2104 mm of prepreg under the top layer matters for the RF copper. It is
+close to the 0.254 mm of Rogers it replaces, so the structures keep roughly their
+shape and shrink a little.
+
+Two numbers for that layer are assumptions, not data:
+
+- **Dielectric constant 4.3 at 24 GHz.** JLCPCB gives 4.4 for 7628 prepreg, a figure
+  for impedance work at low frequency. FR-4's dielectric constant falls slowly with
+  frequency, so 4.3 is used, with about 0.15 of doubt either way. This is the
+  largest unknown in the design.
+- **Loss tangent 0.02**, a typical FR-4 figure. RO4350B's is 0.0037.
+
+## How the dimensions were found
+
+**50 ohm lines.** A standard microstrip model (Hammerstad and Jensen, with
+Kirschning and Jansen for the change with frequency). As a check, it gives
+0.523 mm for 50 ohm on 0.254 mm RO4350B, against the 0.52 mm Infineon draws. On
+the FR-4 layer it gives **0.38 mm**.
+
+**Matching structures and isolation stubs.** Infineon publishes these for
+RO4350B only, and does not publish the chip's own pad impedance, so they cannot
+be designed from scratch. Instead each section is moved to FR-4 keeping two
+things the same: its characteristic impedance (which sets the width) and its
+electrical length at 24.125 GHz (which sets the length). A chain of line sections
+with the same impedances and electrical lengths transforms any load the same
+way, so the chip's impedance is not needed. What does not carry over exactly is
+the effect of the steps between sections, the ends of the taper and the pad
+itself; the Momentum check below covers those.
+
+The stub also ends in a via, and our 0.2 mm via through 0.21 mm of FR-4 has less
+inductance than Infineon's 0.15 mm via through 0.254 mm. The stub line is made a
+little longer to keep the same total electrical length.
+
+| Section | Infineon, RO4350B | FR-4 | Impedance |
+|---|---|---|---|
+| Taper from the pad | 0.95 long, 0.30 to 0.60 wide | 0.90 long, 0.21 to 0.44 wide | 67 to 46 ohm |
+| TX first section | 1.30 long, 0.60 wide | 1.22 long, 0.44 wide | 46 ohm |
+| TX second section | 1.29 long, 1.10 wide | 1.21 long, 0.82 wide | 31 ohm |
+| RX first section | 1.10 long, 0.60 wide | 1.03 long, 0.44 wide | 46 ohm |
+| RX second section | 1.30 long, 1.10 wide | 1.22 long, 0.82 wide | 31 ohm |
+| Isolation stub | 0.34 wide, 1.75 long | 0.24 wide, 1.70 long | 63 ohm |
+| Line after matching | 0.52 wide | 0.38 wide | 50 ohm |
+
+All in mm. As a first check, the same line model gives the impedance each
+structure presents to the chip, with 50 ohm at its far end. At 24.125 GHz:
+
+| Structure | RO4350B | FR-4 |
+|---|---|---|
+| TX | 114 + 7j ohm | 110 + 6j ohm |
+| RX | 106 + 39j ohm | 103 + 36j ohm |
+
+The difference amounts to a mismatch of about -35 dB, which does not matter. It
+comes mostly from FR-4's higher loss. This check uses the same model that produced
+the dimensions, and it leaves out the steps and the pad, so it shows only that the
+arithmetic is consistent, not that the copper works.
+
+**Patch.** The standard transmission-line model of a patch (Balanis, *Antenna
+Theory*, chapter 14), calibrated on the rev 0.1 patch: the model puts a 3.17 mm
+RO4350B patch at 24.07 GHz, Momentum put it at 24.2 GHz, so the model's results
+are raised by that 0.53 %. The inset depth comes from the edge resistance, which
+falls on FR-4 because the substrate absorbs part of the power; the rev 0.1
+patch, matched at a 1.09 mm inset in Momentum, calibrates that too.
+
+| | Rev 0.1, RO4350B | Rev 0.2, FR-4 |
+|---|---|---|
+| Width | 4.07 mm | 3.82 mm |
+| Length | 3.17 mm | 2.96 mm |
+| Inset depth | 1.09 mm | 0.87 mm |
+| Feed, gaps | 0.54, 0.20 mm | 0.38, 0.20 mm |
+| -10 dB band | 480 MHz (Momentum) | about 650 MHz (estimate) |
+| Radiation efficiency | 76 % (Momentum) | about 42 % (estimate) |
+| Gain | 6.05 dBi (Momentum) | about 3.5 dBi (estimate) |
+
+## What FR-4 costs, and why the radar still works
+
+- **About 2.5 dB less gain per antenna**, because FR-4 absorbs more than half the
+  power the patch takes in.
+- **About 0.7 dB more loss per antenna** in the 8 mm of line from chip to patch:
+  0.11 dB/mm on FR-4 against 0.03 dB/mm on RO4350B.
+- So about 6 to 7 dB less signal in the round trip, transmit and receive.
+
+The link budget in the README has 78 dB of margin over thermal noise at 1.5 m,
+and the limit on this radar is leakage inside the chip, not signal strength. A
+loss of this size does not change what the board can measure.
+
+## The frequency risk
+
+The patch's resonance depends on the dielectric constant, which is not known
+well:
+
+| Dielectric constant at 24 GHz | Resonance of the 2.96 mm patch |
+|---|---|
+| 4.15 | 24.51 GHz |
+| 4.20 | 24.37 GHz |
+| 4.30 (assumed) | 24.10 GHz |
+| 4.40 | 23.84 GHz |
+| 4.45 | 23.71 GHz |
+
+An error of 0.15 moves the resonance by about 400 MHz. JLCPCB's etching, if it
+holds 0.025 mm on the patch length, adds about 190 MHz. The patch's -10 dB band
+is about 650 MHz wide, or 325 MHz either side, and the chip works from 24.0 to
+24.25 GHz. So a board can come out with its antennas off-centre. That costs a few
+dB more, not a failure; the fix is to measure the first boards and adjust the
+patch length in a second order.
+
+The lossy substrate helps here: it lowers the patch's Q, so the band is wider
+than on RO4350B (650 MHz against 480 MHz).
+
+## Checks to run
+
+### 1. Circuit check in ADS (minutes)
+
+Copy `scripts/test03_fr4_rf.py` and `scripts/kicad/rf_design.py` into
+`MCPtest_wrk/claude`, then in the ADS Python console:
+
+```
+%run C:/Users/nicholascarrano/MCPtest_wrk/claude/test03_fr4_rf.py
+```
+
+It runs ADS's own microstrip models, which include the steps and taper ends, on
+both versions of each structure, and writes `test03_result.txt` with the
+impedance each presents to the chip. In Data Display, open `test03_matching` and
+plot S(1,1) with S(3,3) (TX) and S(5,5) with S(7,7) (RX) on Smith charts: each
+pair should lie together. It also draws the Momentum cells for the next steps.
+
+### 2. Momentum: the FR-4 patch
+
+Make an FR-4 substrate: air above; the `cond` layer, 35 µm copper, on 0.2104 mm
+of dielectric, Er 4.3, loss tangent 0.02; a ground plane below. Simulate the
+`fr4_patch` cell as the rev 0.1 patch was: Momentum Microwave, adaptive sweep 20
+to 28 GHz, 30 cells per wavelength, edge mesh on.
+
+Wanted: resonance near 24.125 GHz, S11 below -10 dB from 24.0 to 24.25 GHz, and
+the gain and efficiency. If the resonance is off, changing the length by 0.03 mm
+moves it by about 230 MHz (longer is lower).
+
+It is worth running the same cell at Er 4.15 and 4.45 too, to see the real spread.
+
+### 3. Momentum: the matching structures
+
+Simulate `ro4350_match_tx` on the existing RO4350B substrate and `fr4_match_tx` on
+the FR-4 one, both with 50 ohm ports at each end, and plot their S(1,1) on one
+Smith chart over 23.5 to 24.75 GHz. Same for RX. Overlapping traces mean the FR-4
+structure gives the chip the same load as Infineon's.
+
+### 4. Momentum: the final copper
+
+Once 2 and 3 are settled: the patch with its real feed, bend and line, as drawn on
+the board, which was already open for rev 0.1.
+
+Send the results back and `rf_design.py` gets the corrections; `board.py --force`
+then redraws the board from them.

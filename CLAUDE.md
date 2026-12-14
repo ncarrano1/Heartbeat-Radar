@@ -18,14 +18,17 @@ work done.
   tools (ERC, DRC, netlist export, plots). **Nick has not yet reviewed either
   in the KiCad editors.** PCBWay has seen the files but has not confirmed the
   stack or the rules. The RF copper has not been simulated. See "Open before ordering".
-- **PCBWay quoted the board as drawn at $1,306.42 for one bare board (seen
-  2026-12-14). Nick finds that too expensive and did not order it. The next
-  job is choosing a cheaper way to build it, which is Nick's decision; then
-  his review in KiCad and one Momentum run of the final antenna copper on
-  whatever substrate that settles.**
+- **Rev 0.2 is in progress (2026-12-14): the board moves to JLCPCB's standard
+  FR-4 stack, JLC04121H-7628,** because PCBWay quoted the hybrid Rogers board
+  (rev 0.1) at $1,306.42 for one bare board and Nick chose the FR-4 route. The
+  RF copper has first-cut FR-4 dimensions from `scripts/kicad/rf_design.py`,
+  not yet simulated. **Next: Nick runs the checks in `docs/fr4_rf_redesign.md`
+  (test03 in ADS, then Momentum), then reviews the board in KiCad, then orders
+  from JLCPCB** (about $208 for 5 boards, 2 assembled). Rev 0.1 is in git
+  history, last at commit 58dc7c7.
 - No hardware exists and no Infineon evaluation kit will be bought.
-- Antenna work was done in Keysight ADS 2027 (Momentum) in a Parallels
-  Windows VM. It is paused until a KiCad layout exists.
+- Antenna work is done in Keysight ADS 2027 (Momentum) in a Parallels Windows
+  VM, by Nick. It resumes with the FR-4 checks (`scripts/test03_fr4_rf.py`).
 
 ## Working rules
 
@@ -62,7 +65,8 @@ Layout:
   the two VSS pins of the STM32 go into its exposed pad, which has five vias.)
 - No thermal reliefs on pours. Pad connections are solid.
 - Net classes separate power from signal, each with a suitable width.
-  Classes: Default (0.2 mm), Power (0.4 mm), RF (0.52 mm).
+  Classes: Default (0.2 mm), Power (0.4 mm), RF (0.38 mm, the FR-4 50 ohm
+  width from `rf_design.py`).
 - A trace keeps one width along its whole length unless physically impossible.
   The RF matching sections are the deliberate exception: they are separate
   copper shapes with Infineon's dimensions.
@@ -84,8 +88,11 @@ of truth.
 | `python scripts/kicad/mcu_sheet.py` | Same for the microcontroller sheet, and checks the pin assignment |
 | `python scripts/kicad/root_sheet.py` | Rewrites the root sheet and lists any sheet pin with nothing wired to it |
 | `python scripts/footprint_check.py` | Checks the transceiver symbol and footprint against the datasheet and redraws image 18 |
+| `python scripts/kicad/rf_design.py` | Prints the FR-4 dimensions of the RF copper and the numbers behind them. `board.py` and the patch footprint take their RF numbers from it |
+| `python scripts/kicad/patch_footprint.py` | Rewrites the patch footprint from `rf_design.py` (`board.py --force` does this too) |
 | `KICAD_PY scripts/kicad/board.py` | Runs DRC on the board, including the comparison with the schematic |
 | `python scripts/kicad/export_images.py` | Re-exports the sheet images 21 to 25 and the board images 26 to 30 |
+| `python scripts/stackup_diagram.py` | Redraws the layer stack, image 31 |
 | `python scripts/kicad/export_fab.py` | Writes Gerbers, drill files, a position file, a bill of materials and a zip of the board files into `hardware/fab/` |
 
 `KICAD_PY` is the Python inside KiCad, the only one that has the `pcbnew`
@@ -285,9 +292,10 @@ drives 3.3 V on those pins, because that would back-feed the regulator.
 ## The board
 
 45 x 57.5 mm, four M3 holes 4 mm in from the corners, and corners rounded to a
-4 mm radius about those holes. Stack, in Infineon's
-order: top copper, RO4350B 0.254 mm, In1, FR-4 0.5 mm, In2, FR-4 0.25 mm,
-bottom copper. About 1.16 mm thick.
+4 mm radius about those holes. Stack (rev 0.2), JLCPCB's standard
+JLC04121H-7628: top copper 35 µm, 7628 prepreg 0.2104 mm, In1 15 µm, core
+0.6 mm, In2 15 µm, 7628 prepreg 0.2104 mm, bottom copper 35 µm. 1.12 mm thick.
+Rev 0.1 had 0.254 mm RO4350B under the top layer.
 
 | Layer | Use |
 |---|---|
@@ -308,7 +316,8 @@ their return path from it:
 - The tracks that still cross a gap are static or DC: TX_ON, the DAC tuning
   link, VBUS and CC2.
 
-Rules the board was drawn to, all assumed and not yet confirmed by a fab:
+Rules the board was drawn to. JLCPCB's quote form accepts them, and the
+0.2 mm vias cost extra there:
 0.15 mm clearance (0.127 mm minimum), 0.2 mm tracks, vias 0.6 mm with a
 0.3 mm drill, and 0.4 mm with a 0.2 mm drill around the transceiver, under IC
 pins and in exposed pads. Vias are covered by solder mask.
@@ -318,19 +327,22 @@ RF section:
 - The transceiver is turned 180 degrees from the datasheet drawing: RX and its
   patch (AE2) on the left, TX and AE1 on the right, IF pins towards the
   baseband. Patch centres are 9 mm either side of the chip.
-- Matching structures are Infineon's dimensions (UG133248 Fig. 13), drawn as
-  copper shapes that start 1.20 mm from the chip centre, where the outer edge
-  of Infineon's 0.3 mm pad is. The footprint's own pads stay 0.25 mm.
-- 50 ohm lines are 0.52 mm wide, with a mitred corner where each turns up to
-  its patch. Each patch edge is 4.0 mm from the line it comes off.
-- Isolation stubs at pins 10 and 12 follow UG133248 Fig. 17. **One deviation:**
+- Matching structures are Infineon's (UG133248 Fig. 13), moved to FR-4 by
+  `rf_design.py`, drawn as copper shapes that start 1.20 mm from the chip
+  centre, where the outer edge of Infineon's 0.3 mm pad is. The footprint's own
+  pads stay 0.25 mm.
+- 50 ohm lines are 0.38 mm wide, with a mitred corner (Douville and James)
+  where each turns up to its patch. Each patch edge is 4.0 mm from the line it
+  comes off.
+- Isolation stubs at pins 10 and 12 follow UG133248 Fig. 17, moved to FR-4:
+  0.24 mm wide, 1.70 mm long. **One deviation:**
   Infineon ends each stub in a 0.15 mm via in a 0.34 mm pad, which needs blind
   vias. Here the via is 0.2 mm in a 0.4 mm pad.
 - Four 0.2 mm vias in the transceiver's exposed pad. They are open to solder.
 - R4, R5, C9, C11 and TP6 sit between the two patches, 4 to 6 mm from them.
 - One track passes under RF copper: the DAC tuning link, on the bottom layer.
-  It crosses under the plain 50 ohm TX line at a right angle, 2.2 mm past the
-  matching structure, with four ground vias round the crossing. In1 is solid
+  It crosses under the plain 50 ohm TX line at a right angle, about 2.4 mm past
+  the matching structure, with four ground vias round the crossing. In1 is solid
   ground under all the RF copper. Keep any future crossing off the matching
   structures and the patches.
 - The empty area round the patches is deliberate ground margin: about 10 mm
@@ -353,14 +365,22 @@ RF section:
   own site, dated December 2025, it says it cannot mix materials in one
   board. Multi-CB is the other hybrid candidate found and has not been asked.
 - Where to build it. Nick wants turnkey assembly at a price far below
-  PCBWay's hybrid quote (said 2026-12-12 and 2026-12-14). Not decided. The
+  PCBWay's hybrid quote (said 2026-12-12 and 2026-12-14). On 2026-12-14 he
+  chose to redesign for JLCPCB's FR-4 stack (rev 0.2). The
   routes and what is known about their cost are in `docs/fab_inquiry.md`.
   Sunstone was checked on 2026-12-12 and is not cheaper: its FR-4 price for
   this board is $1,330 for 5 against PCBWay's $237, and its via pad rules are
   coarser than the board's. An all-FR-4 board would mean redesigning the
-  antennas and matching structures.
-- One Momentum simulation of the final copper: patches with their bent feeds,
-  the matching structures and the stubs with their larger vias.
+  antennas and matching structures. **An all-FR-4 version at JLCPCB was
+  estimated on 2026-12-14 at about $208 for 5 bare boards with 2 assembled,
+  turnkey, shipped:** boards $62.89 from JLCPCB's quote page (stack
+  JLC04121H-7628, 0.2104 mm of 7628 prepreg under the top layer), assembly
+  fees and parts worked out from its fee table and part pages, since its
+  assembly price needs files uploaded and none were. The LCSC part numbers
+  and the substitutions are in `docs/fab_inquiry.md`. The radar chip and the
+  USB-C connector are on pre-order there.
+- The FR-4 RF checks in `docs/fr4_rf_redesign.md`: `test03_fr4_rf.py` in ADS,
+  then Momentum on the patch, the matching structures and the final copper.
 - Whether the vias in the transceiver's exposed pad should be plugged.
 - Whether to open the solder mask over the RF lines as well as the patches.
 - The SWD header footprint, against the cable.
@@ -371,18 +391,28 @@ RF section:
 
 ## RF layout facts
 
-- Antenna layer: Rogers RO4350B, 0.254 mm, as the top of a hybrid stack with
-  FR-4 below. Infineon's reference stack is four 35 um copper layers:
-  RO4350B 0.254 mm, FR-4 0.5 mm, FR-4 0.25 mm.
-- Patch: 4.07 mm wide, 3.17 mm long, inset 1.09 mm deep with 0.20 mm gaps,
-  0.54 mm feed. Two patches, 18 mm centre to centre, no structure between.
-- Matching structures and isolation stubs are copied from Infineon's user
-  guide UG133248. Dimensions are in the README's "RF section".
-- 50 ohm line width: Infineon uses 0.52 mm, the patch simulation used 0.54 mm.
-  The board uses 0.52 mm for the lines and keeps 0.54 mm for the feed strip
-  inside each patch footprint.
-- The copper now exists, so the antennas with their real bent feeds should be
-  simulated once in Momentum before ordering.
+- Antenna layer (rev 0.2): FR-4, 0.2104 mm of 7628 prepreg. Er 4.3 is assumed
+  at 24 GHz (JLCPCB gives 4.4, a low-frequency figure) and loss tangent 0.02.
+  Both are assumptions; Er is the largest unknown in the RF design. Rev 0.1
+  used RO4350B 0.254 mm, Infineon's reference.
+- **The RF numbers live in `scripts/kicad/rf_design.py`.** `board.py` and
+  `patch_footprint.py` import them. Change them there, never in `board.py`,
+  then run `board.py --force`. Method, tables and checks:
+  `docs/fr4_rf_redesign.md`.
+- Matching structures and stubs are Infineon's, moved to FR-4 keeping each
+  section's impedance and electrical length, so the chip sees the same load
+  without its own impedance being known. The steps and the pad are not carried
+  over exactly; Momentum has to check them.
+- Patch, first cut: 3.82 mm wide, 2.96 mm long, inset 0.87 mm with 0.20 mm
+  gaps, 0.38 mm feed. The model is calibrated on the rev 0.1 patch (4.07 by
+  3.17 mm, inset 1.09 mm, 0.54 mm feed), which Momentum put at 24.2 GHz with
+  6.05 dBi. Expected on FR-4: about 3.5 dBi and a -10 dB band of about 650 MHz.
+- An error of 0.15 in Er moves the patch by about 400 MHz, and 0.025 mm of
+  etching on its length by about 190 MHz. A first board may come out
+  off-centre; the fix is to measure and adjust the length.
+- Two patches, 18 mm centre to centre, no structure between.
+- `hardware/fab/` still holds rev 0.1, as sent to PCBWay. Run `export_fab.py`
+  for rev 0.2 before ordering from JLCPCB.
 
 ## Unknowns
 
@@ -393,6 +423,8 @@ Not in the datasheet, and not measurable without hardware:
 - Receiver noise near 1 Hz. The noise figure is specified at a 100 kHz IF.
 - Input current of V_TUNE, which sets the DC drop across the DAC filter.
 - On-resistance of Q1 at 3.3 V gate drive. The datasheet gives 2.5 V and 4.5 V.
+- FR-4's dielectric constant and loss at 24 GHz, which set where the patches
+  resonate and how much they radiate.
 
 Also allow for up to 24 degrees of phase and +/-1 dB of amplitude imbalance
 between I and Q. The design handles these with adjustment points (reference

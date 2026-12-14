@@ -63,14 +63,14 @@ def read_netlist():
 
 
 class Board:
-    def __init__(self, width, height):
+    def __init__(self, width, height, thickness):
         self.w, self.h = width, height
         self.parts = read_netlist()
         self.b = pcbnew.BOARD()                    # always a fresh board: this script draws all of it
         self.b.SetCopperLayerCount(4)
         self.b.GetDesignSettings().m_TentViasFront = True       # vias covered by solder mask
         self.b.GetDesignSettings().m_TentViasBack = True
-        self.b.GetDesignSettings().SetBoardThickness(mm(1.164))   # 4 x 0.035 copper + 0.254 + 0.5 + 0.25 + mask
+        self.b.GetDesignSettings().SetBoardThickness(mm(thickness))   # copper and dielectric, as in the stackup
         self.nets = {}
         for name in sorted({n for p in self.parts.values() for n in p["pins"].values()}):
             ni = pcbnew.NETINFO_ITEM(self.b, name); self.b.Add(ni); self.nets[name] = ni

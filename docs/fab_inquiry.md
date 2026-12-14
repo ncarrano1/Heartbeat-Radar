@@ -237,7 +237,7 @@ bill of materials are in `hardware/fab/`.
 
 | Route | Design change | What is known about cost |
 |---|---|---|
-| All FR-4, four layers, at a low-cost turnkey fab such as JLCPCB | The antennas, the 50 ohm lines and the matching structures are redesigned for FR-4. Infineon's reference no longer applies | Not priced. PCBWay's own FR-4 price for this board is $237 for 5, and low-cost fabs are well under that |
+| All FR-4, four layers, at a low-cost turnkey fab such as JLCPCB | The antennas, the 50 ohm lines and the matching structures are redesigned for FR-4. Infineon's reference no longer applies | Estimated at JLCPCB: about $208 for 5 bare boards with 2 assembled, parts and shipping included. See below |
 | Two-layer RO4350B at JLCPCB | The whole board is redrawn on two layers; thinnest core is 0.51 mm, so the RF copper is redesigned too | Boards from $47. Whether JLCPCB assembles Rogers boards was not established |
 | Hybrid as drawn, turnkey at PCBWay | None | Reviewed: $1,306.42 for one bare board, plus $29 assembly labour. Parts extra. Too expensive |
 
@@ -252,6 +252,118 @@ bill of materials are in `hardware/fab/`.
   cheap board allows.
 - Isolation: Infineon's stubs and matching sections are dimensioned for
   RO4350B at 0.254 mm. On FR-4 they are a new design with no reference.
+
+## JLCPCB, all FR-4: estimated price
+
+Priced on 2026-12-14 for the board redrawn on FR-4, which has not been done
+yet: the placement and routing stay, the RF copper changes. No files were
+uploaded. The bare-board price is from JLCPCB's quote page. JLCPCB shows an
+assembly price only after files are uploaded, so the assembly is worked out
+from its published fee table (updated 2026-10-22) and the price of each part
+on its parts pages. It is an estimate, not a quote.
+
+**Total: about $208** for 5 bare boards with 2 of them assembled, turnkey,
+shipped to the US with duties paid. JLCPCB's minimums are 5 bare boards and 2
+assembled. For comparison, PCBWay's reviewed price for one hybrid bare board
+alone was $1,306.42.
+
+| Item | Price |
+|---|---|
+| 5 bare boards | $62.89 |
+| Assembly fees, 2 boards | $60.60 |
+| Parts for 2 boards | $59.22 |
+| Shipping by UPS, duties paid | $24.82 |
+| **Total** | **$207.53** |
+
+**The bare boards.** Four layers, 57.5 x 45 mm, 1.2 mm nominal, ENIG, green,
+0.2 mm minimum via, build time 3 to 4 days. Stack JLC04121H-7628: 35 µm top
+copper, 0.2104 mm of 7628 prepreg (dielectric constant 4.4 by JLCPCB's
+figure), 0.5 oz inner copper, a 0.6 mm core (4.6), and the same again below:
+1.12 mm in all. The 7628 prepreg under the top layer is the closest JLCPCB
+stack to the 0.254 mm of Rogers the RF copper was drawn for.
+
+| Line | Price |
+|---|---|
+| Four-layer base price | $8.00 |
+| ENIG finish | $16.90 |
+| 0.2 mm vias | $16.86 |
+| 4-wire Kelvin test, required with 0.2 mm vias | $16.71 |
+| Tg155 FR-4, required with 0.2 mm vias | $3.37 |
+| Confirm production file | $1.05 |
+| Total, 5 boards | $62.89 |
+
+Impedance control (+/-10 %, with a test coupon) would add $33.08. It is left
+out: the 50 ohm lines are designed from JLCPCB's published stack either way.
+
+**Assembly fees.** Economic PCBA, which allows one-sided assembly, four
+layers and 0.5 mm pitch:
+
+| Fee | Price |
+|---|---|
+| Setup | $8.18 |
+| Stencil | $1.53 |
+| 240 SMT joints a board | $0.77 |
+| 4 through-hole joints a board (the USB-C shell) | $0.13 |
+| X-ray of the two leadless chips (U5, U8) on 2 boards | $6.56 |
+| Feeder loading, 14 extended parts at $3.07 | $42.98 |
+| Confirm parts placement | $0.45 |
+| Total | $60.60 |
+
+**Parts**, matched to JLCPCB's library, with stock and prices read on
+2026-12-14. R5 and R19 are not fitted; the test points and antennas are
+copper only.
+
+| Ref | LCSC | Part | Price for 2 boards |
+|---|---|---|---|
+| U8 | C1337280 | ST STM32L432KCU6 (179 in stock) | $21.59 |
+| U5 | C2151599 | Infineon BGT24LTR11N16E6327XTSA1. Pre-order, 2 minimum | $12.05 |
+| J1 | C3020560 | GCT USB4105-GF-A. Pre-order, 8 minimum | $10.25 |
+| U7 | C2922448 | TI ADS131M02IPWR | $6.57 |
+| U6 | C1517414 | TI OPA2388IDR | $4.17 |
+| J2 | C150517 | Amphenol 20021121-00010C4LF, 2x5, 1.27 mm, SMD | $1.23 |
+| U2, U3, U4 | C80670 | TI LP5907MFX-3.3/NOPB | $0.98 |
+| C2 to C8 | C337443 | Taiyo Yuden EMK107BB7225KA-T, 2.2 µF 16 V X7R | $0.57 |
+| Q1 | C151491 | Infineon BSS209PWH6327 | $0.43 |
+| Y1 | C19723462 | huaxindianzi 3K32.768RQ, 32.768 kHz, 7 pF, 20 ppm | $0.34 |
+| C12, C14 to C17, C20, C21, C27 | C106248 | YAGEO CC0603KRX7R7BB105, 1 µF 16 V X7R | $0.24 |
+| FB1 | C113025 | Murata BLM18EG221TN1D, 220 ohm at 100 MHz, 1 A | $0.16 |
+| U1 | C2827654 | TECH PUBLIC USBLC6-2SC6 | $0.09 |
+| R3 | C25759 | 16 kohm 1 % 0402 | $0.01 |
+| The other 37 capacitors and resistors | C14663, C52923, C19702, C21120, C19666, C1634, C23186, C21189, C25804, C25803, C21190, C22775, C22859, C23140 | JLCPCB basic parts, no loading fee | $0.56 |
+
+Changes from `hardware/fab/heartbeat_radar-bom.csv`:
+
+- U1: ST's own USBLC6-2SC6 is on pre-order at JLCPCB with a minimum of 71,
+  so an in-stock part with the same number and pinout was priced. U1 is
+  optional: USB works without it.
+- FB1: the cheapest stocked bead is now on pre-order, and the suggested Murata
+  BLM18PG221SN1D was not found, so the Murata BLM18EG221TN1D (1 A) was priced.
+- Y1: a 7 pF, 20 ppm crystal in the same 3.2 x 1.5 mm size, in place of the
+  suggested Abracon part.
+- J2: an Amphenol 2x5, 1.27 mm SMD header in place of the suggested Samtec
+  one. Still to be checked against Nick's cable.
+- J1: the in-stock USB4105-GF-A-060 (C3025063, $1.46 each) would save about
+  $7, if it fits the same footprint. Not checked.
+- The orderable codes for U5 and Q1, marked "believed" in the bill of
+  materials, are the ones JLCPCB lists.
+
+Before ordering:
+
+- The pre-order parts (U5, J1) are bought first, as a separate step, and have
+  to reach JLCPCB before assembly starts. Their lead time is not shown.
+- The RF copper has to be redesigned for FR-4 and simulated: patches, 50 ohm
+  lines, matching structures and stubs. Infineon's reference does not cover
+  FR-4, and JLCPCB's dielectric constant is not specified at 24 GHz.
+- Prices and stock move. These were read on 2026-12-14.
+
+Ways to cut it further, all design changes, none decided:
+
+- 0.3 mm minimum vias instead of 0.2 mm save about $37 on the boards (the via
+  line, the Kelvin test and the Tg155 material), but the layout round the
+  transceiver and under IC pins would need rework.
+- Basic X5R 2.2 µF capacitors (C23630) instead of X7R save $3.07. The LP5907
+  accepts X5R.
+- Every extended part left off saves $3.07 of loading. U1 is optional.
 
 ## Sunstone: what its site shows
 
