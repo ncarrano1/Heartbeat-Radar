@@ -238,6 +238,49 @@ This is a to-scale sketch from `scripts/rf_section.py`, not a simulated layout.
 The patch simulations above used a straight 4 mm feed, so the final copper,
 with its bends, should be simulated once before ordering boards.
 
+## FR-4 antennas and RF copper (rev 0.2)
+
+Rev 0.2 moves the board to JLCPCB's standard FR-4 stack, so the patches,
+lines and matching structures were redrawn for 0.2104 mm of FR-4 and checked
+in Momentum. These are the key results; the method, every table and the rest
+of the plots are in [docs/fr4_rf_redesign.md](docs/fr4_rf_redesign.md). All
+of it assumes a dielectric constant of 4.3 at 24 GHz, which only a built
+board can confirm.
+
+| | Rev 0.1, RO4350B | Rev 0.2, FR-4 |
+|---|---|---|
+| Patch | 4.07 x 3.17 mm | 3.82 x 2.96 mm |
+| Resonance | 24.2 GHz | 24.09 GHz |
+| -10 dB band | about 480 MHz | 667 MHz |
+| Patch gain | 6.05 dBi | 3.11 dBi |
+| Radiation efficiency | 75.5 % | 40.5 % |
+| Gain of the whole path, chip to air | not simulated | 2.12 dBi |
+| Transmit to receive coupling in band | -44.7 dB (patches only) | below -48 dB (whole paths) |
+
+The FR-4 patch alone, return loss and far field at resonance:
+
+![S11 of the FR-4 patch](docs/images/34_fr4_patch_s11.png)
+
+![Antenna parameters of the FR-4 patch](docs/images/40_fr4_patch_antenna_parameters.png)
+
+The whole transmit path as it is on the board: matching structure, 50 ohm
+line, mitred corner and patch. The S11 plot is against the 50 ohm port; the
+structure is meant to present about 100 ohm to the chip, which reads as about
+-9 dB here.
+
+![Layout of the whole TX path](docs/images/41_fr4_final_tx_layout.png)
+
+![S11 of the whole TX path](docs/images/42_fr4_final_tx_s11.png)
+
+![Antenna parameters of the whole TX path](docs/images/44_fr4_final_tx_antenna_parameters.png)
+
+Both paths together, 18 mm between the patch centres. S21 is the coupling
+from the transmit chip pin to the receive chip pin.
+
+![Layout of both paths](docs/images/45_fr4_final_pair_layout.png)
+
+![S-parameters of both paths](docs/images/46_fr4_final_pair_sparams.png)
+
 ## Link budget
 
 ### From Friis to the radar equation
