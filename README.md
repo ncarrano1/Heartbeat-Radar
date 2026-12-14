@@ -57,8 +57,9 @@ version was too expensive to build. Done so far:
   patches, lines, matching structures and stubs have first-cut dimensions for
   FR-4. Momentum puts the FR-4 patch at 24.09 GHz with a 667 MHz band for the
   assumed dielectric constant, and shows the FR-4 matching structures presenting
-  the same impedance as Infineon's to within -30 dB. The patch's gain and the
-  final copper are not yet simulated. See [RF section on FR-4](docs/fr4_rf_redesign.md).
+  the same impedance as Infineon's to within -30 dB. The FR-4 patch has 3.11 dBi
+  of gain against 6.05 dBi on RO4350B. The final copper, the patch with its bend
+  and line, is not yet simulated. See [RF section on FR-4](docs/fr4_rf_redesign.md).
 
 Nothing has been built or measured. No fab has yet confirmed the layer stack
 or the design rules, and the final antenna copper has not been simulated. All
@@ -76,7 +77,7 @@ the scope on vital signs, which removes the need for large antenna arrays.
 | Transceiver | Infineon BGT24LTR11N16 | In production, I/Q outputs, on-chip oscillator with a frequency divider output |
 | RF matching | Infineon's structures, moved to FR-4 keeping each section's impedance and electrical length | The chip's ports are 50 ohm only with these structures, and Infineon gives them for RO4350B only |
 | RF substrate | FR-4: 0.2104 mm of 7628 prepreg in JLCPCB's standard four-layer stack (rev 0.2) | A hybrid Rogers board was quoted at $1,306 for one. Rev 0.1 used 0.254 mm RO4350B, Infineon's reference |
-| Antennas | One patch for transmit, one for receive | About 6 dBi each on RO4350B, an estimated 3.5 dBi on FR-4. Either is ample at 1 to 2 m |
+| Antennas | One patch for transmit, one for receive | About 6 dBi each on RO4350B, 3.1 dBi on FR-4 (both simulated). Either is ample at 1 to 2 m |
 | Patch spacing | 18 mm centre to centre | Gives about 45 dB of isolation with no extra structures |
 | Baseband | DC-coupled I and Q, 0.1 to 3 Hz | Breathing and heartbeat sit in this band |
 | Buffer | OPA2388, unity gain | Zero-drift, so no flicker noise of its own in the signal band |
@@ -341,6 +342,14 @@ N = -174 + 15 + 0 = -159\ \text{dBm}
 That margin is against thermal noise only. It does not include flicker noise,
 which is far higher than thermal noise below a few hertz, or noise carried in by
 leakage. Even a 40 dB penalty from those would leave about 38 dB.
+
+**On the FR-4 board (rev 0.2)** the simulated patch gain is 3.11 dBi, not
+6.05 dBi, and the matching structures and lines lose about 0.4 dB more per
+antenna. That is about 7 dB less in the round trip: a received power near
+-72 dBm, a heartbeat component near -88 dBm, and about 71 dB over thermal noise.
+The numbers above and in the next section are for the RO4350B antennas; on FR-4
+each leakage figure sits about 7 dB further above the chest reflection. The
+isolation between the two FR-4 patches has not been simulated.
 
 ### Why isolation matters more than gain
 

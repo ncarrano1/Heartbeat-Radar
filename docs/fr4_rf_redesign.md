@@ -96,21 +96,27 @@ patch, matched at a 1.09 mm inset in Momentum, calibrates that too.
 | Length | 3.17 mm | 2.96 mm |
 | Inset depth | 1.09 mm | 0.87 mm |
 | Feed, gaps | 0.54, 0.20 mm | 0.38, 0.20 mm |
-| -10 dB band | 480 MHz (Momentum) | about 650 MHz (estimate) |
-| Radiation efficiency | 76 % (Momentum) | about 42 % (estimate) |
-| Gain | 6.05 dBi (Momentum) | about 3.5 dBi (estimate) |
+| -10 dB band | 480 MHz (Momentum) | 667 MHz (Momentum; estimate was 650) |
+| Radiation efficiency | 76 % (Momentum) | 40.5 % (Momentum; estimate was 42) |
+| Gain | 6.05 dBi (Momentum) | 3.11 dBi (Momentum; estimate was 3.5) |
+
+The Momentum figures are from the checks below. Both gains include the 4 mm of
+feed line drawn with the patch.
 
 ## What FR-4 costs, and why the radar still works
 
-- **About 2.5 dB less gain per antenna**, because FR-4 absorbs more than half the
-  power the patch takes in.
-- **About 0.7 dB more loss per antenna** in the 8 mm of line from chip to patch:
-  0.11 dB/mm on FR-4 against 0.03 dB/mm on RO4350B.
-- So about 6 to 7 dB less signal in the round trip, transmit and receive.
+- **2.9 dB less gain per antenna** (Momentum: 3.11 dBi against 6.05 dBi), because
+  FR-4 absorbs more than half the power the patch takes in. That figure already
+  includes 4 mm of the feed line.
+- **About 0.4 dB more per antenna** in the rest of the path: 0.24 dB in the
+  matching structure (Momentum) and the remainder in the plain line, at an
+  estimated 0.11 dB/mm on FR-4 against 0.03 dB/mm on RO4350B.
+- So about 7 dB less signal in the round trip, transmit and receive.
 
-The link budget in the README has 78 dB of margin over thermal noise at 1.5 m,
-and the limit on this radar is leakage inside the chip, not signal strength. A
-loss of this size does not change what the board can measure.
+The link budget in the README has 78 dB of margin over thermal noise at 1.5 m
+with the RO4350B antennas, so about 71 dB on FR-4, and the limit on this radar
+is leakage inside the chip, not signal strength. A loss of this size does not
+change what the board can measure.
 
 ## The frequency risk
 
@@ -234,8 +240,24 @@ The patch is matched across the chip's whole band with the first-cut dimensions,
 so none were changed. The resonance sits 37 MHz below 24.125 GHz, which is
 0.005 mm of patch length and far below what etching can hold. This confirms the
 model against Momentum for the assumed Er; it says nothing about whether Er 4.3
-is right, which only a built board can show. Gain and efficiency (the far field)
-have not been read yet.
+is right, which only a built board can show.
+
+Far field at 24.1 GHz, the resonance (the far field can be computed only at a
+frequency Momentum solved, and 24.125 GHz was not one):
+
+| | Rev 0.1, RO4350B, at 24.2 GHz | Estimate for FR-4 | Rev 0.2, FR-4, at 24.1 GHz |
+|---|---|---|---|
+| Directivity | 7.27 dBi | about 7 dBi | 7.04 dBi |
+| Gain | 6.05 dBi | about 3.5 dBi | 3.11 dBi |
+| Radiation efficiency | 75.5 % | about 42 % | 40.5 % |
+| Beam peak | 12 degrees off boresight | | 13 degrees off boresight |
+
+The gain is 0.4 dB below the estimate. The estimate was for the patch alone;
+Momentum's figure includes the loss of the 4 mm feed line in the cell.
+
+![Far field and currents of the FR-4 patch at 24.1 GHz](images/39_fr4_patch_far_field.png)
+
+![Antenna parameters of the FR-4 patch](images/40_fr4_patch_antenna_parameters.png)
 
 ### 3. Momentum: the matching structures
 
