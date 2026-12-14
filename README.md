@@ -263,6 +263,10 @@ The FR-4 patch alone, return loss and far field at resonance:
 
 ![Antenna parameters of the FR-4 patch](docs/images/40_fr4_patch_antenna_parameters.png)
 
+Far field and surface currents of the patch at 24.1 GHz:
+
+![Far field and currents of the FR-4 patch](docs/images/39_fr4_patch_far_field.png)
+
 The whole transmit path as it is on the board: matching structure, 50 ohm
 line, mitred corner and patch. The S11 plot is against the 50 ohm port; the
 structure is meant to present about 100 ohm to the chip, which reads as about
@@ -274,12 +278,19 @@ structure is meant to present about 100 ohm to the chip, which reads as about
 
 ![Antenna parameters of the whole TX path](docs/images/44_fr4_final_tx_antenna_parameters.png)
 
+![Far field and currents of the whole TX path](docs/images/43_fr4_final_tx_far_field.png)
+
 Both paths together, 18 mm between the patch centres. S21 is the coupling
 from the transmit chip pin to the receive chip pin.
 
 ![Layout of both paths](docs/images/45_fr4_final_pair_layout.png)
 
 ![S-parameters of both paths](docs/images/46_fr4_final_pair_sparams.png)
+
+Far field and currents with the transmit path driven and the receive path
+present:
+
+![Far field and currents of both paths](docs/images/47_fr4_final_pair_far_field.png)
 
 ## Link budget
 
