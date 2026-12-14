@@ -681,7 +681,10 @@ the cost: PCBWay's calculator priced the same board in plain FR-4 at $237 for
 five. The cheaper routes, and what each would change in the design, are in
 [docs/fab_inquiry.md](docs/fab_inquiry.md).
 
-`hardware/fab/` still holds the rev 0.1 files, as sent to PCBWay.
+`hardware/fab/` holds the rev 0.2 files (the rev 0.1 files, as sent to PCBWay,
+are in git history). For JLCPCB's assembly service it includes
+`heartbeat_radar-jlcpcb-bom.csv`, with an LCSC part number on every line, and
+`heartbeat_radar-jlcpcb-cpl.csv`, the placement file.
 
 An all-FR-4 version at JLCPCB is estimated at **about $208 for five bare
 boards with two assembled**, turnkey, parts and shipping included. That is
@@ -757,7 +760,6 @@ it. They need KiCad 10's `kicad-cli`, at the path set in `sch_writer.py`.
 2. Done: the checks on the FR-4 RF copper in
    [docs/fr4_rf_redesign.md](docs/fr4_rf_redesign.md), a circuit check in ADS,
    then Momentum on the patch, the matching structures and the final copper.
-   Regenerate `hardware/fab/` for rev 0.2 before ordering.
 3. Order rev 0.2 from JLCPCB: about $208 for five boards with two assembled
    ([docs/fab_inquiry.md](docs/fab_inquiry.md)).
 4. Write a Python simulator of the I and Q signals, so the heart-rate

@@ -4,8 +4,8 @@ Run from the repository root:  python scripts/kicad/export_fab.py
 
 Writes Gerbers for the four copper layers, the masks, paste, silkscreen and the
 outline; Excellon drill files (plated and unplated separately) with a drill map;
-a component position file and a bill of materials for assembly; and a zip of the
-board files for sending to a fab.
+a component position file and a bill of materials for assembly, plus the same two in
+JLCPCB's formats with LCSC part numbers; and a zip of the board files for sending to a fab.
 The files are KiCad's own output (kicad-cli) from hardware/heartbeat_radar.kicad_pcb.
 Run it again after any change to the board: the folder is emptied first.
 """
@@ -99,6 +99,65 @@ with bom.open("w", newline="") as f:
         n += 1
         w.writerow([n, r["QUANTITY"], r["Reference"], r["Value"], package, maker, mpn, spec, fit])
 print(f"bill of materials: {n} lines" + (f"; NO SPECIFICATION for {missing}" if missing else ""))
+
+# ---- JLCPCB assembly files ---------------------------------------------------------
+# JLCPCB's assembly service takes its own two formats: a bill of materials with an LCSC part
+# number on each line, and a placement file ("CPL"). The numbers are the ones priced in
+# docs/fab_inquiry.md; the basic-part ones were checked against JLCPCB's part list on 2026-12-14.
+# Parts not fitted (R5, R19) are left out of both files.
+LCSC = {   # (value, package) -> LCSC part number
+    ("100nF", "C_0603_1608Metric"): "C14663",       # YAGEO, 50 V X7R, basic
+    ("2.2uF", "C_0603_1608Metric"): "C337443",      # Taiyo Yuden EMK107BB7225KA-T, 16 V X7R
+    ("1uF", "C_0402_1005Metric"): "C52923",         # Samsung, 25 V X5R, basic
+    ("1uF", "C_0603_1608Metric"): "C106248",        # YAGEO CC0603KRX7R7BB105, 16 V X7R
+    ("10uF", "C_0603_1608Metric"): "C19702",        # Samsung, 10 V X5R, basic
+    ("220nF", "C_0603_1608Metric"): "C21120",       # Samsung, 25 V X7R, basic
+    ("4.7uF", "C_0603_1608Metric"): "C19666",       # Samsung, 16 V X5R, basic
+    ("10pF", "C_0603_1608Metric"): "C1634",         # Samsung, 50 V C0G, basic
+    ("220R@100MHz", "L_0603_1608Metric"): "C113025",   # Murata BLM18EG221TN1D
+    ("USB_C_Receptacle_USB2.0_16P", "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"): "C3020560",
+    ("SWD", "PinHeader_2x05_P1.27mm_Vertical_SMD"): "C150517",   # Amphenol 20021121-00010C4LF
+    ("BSS209PW", "SOT-323_SC-70"): "C151491",
+    ("5.1k", "R_0603_1608Metric"): "C23186", ("16k", "R_0402_1005Metric"): "C25759",
+    ("0R", "R_0603_1608Metric"): "C21189", ("10k", "R_0603_1608Metric"): "C25804",
+    ("100k", "R_0603_1608Metric"): "C25803", ("1k", "R_0603_1608Metric"): "C21190",
+    ("100R", "R_0603_1608Metric"): "C22775", ("10R", "R_0603_1608Metric"): "C22859",
+    ("33R", "R_0603_1608Metric"): "C23140",
+    ("USBLC6-2SC6", "SOT-23-6"): "C2827654",        # TECH PUBLIC's version of the ST part
+    ("LP5907MFX-3.3", "SOT-23-5"): "C80670",
+    ("BGT24LTR11N16", "Infineon_TSNP-16-9_2.4x2.4mm_P0.5mm_EP1.5x1.5mm"): "C2151599",
+    ("OPA2388IDR", "SOIC-8_3.9x4.9mm_P1.27mm"): "C1517414",
+    ("ADS131M02IPW", "TSSOP-20_4.4x6.5mm_P0.65mm"): "C2922448",
+    ("STM32L432KCU6", "QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm"): "C1337280",
+    ("32.768kHz", "Crystal_SMD_3215-2Pin_3.2x1.5mm"): "C19723462",
+}
+jbom = OUT / f"{PROJECT}-jlcpcb-bom.csv"
+no_lcsc, fitted = [], set()
+with jbom.open("w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #"])
+    for r in parts:
+        if r["Reference"].startswith(("AE", "TP")) or r["DNP"]:
+            continue
+        package = r["Footprint"].split(":")[-1].replace("_SharedPad", "")
+        value = r["Value"].replace("/NOPB", "")
+        num = LCSC.get((value, package), "")
+        if not num:
+            no_lcsc.append(r["Reference"])
+        fitted.update(r["Reference"].split(","))
+        w.writerow([r["Value"], r["Reference"], package, num])
+jcpl = OUT / f"{PROJECT}-jlcpcb-cpl.csv"
+placed = set()
+with jcpl.open("w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+    for row in csv.DictReader(io.StringIO(pos.read_text())):
+        placed.add(row["Ref"])
+        w.writerow([row["Ref"], f"{float(row['PosX']):.4f}mm", f"{float(row['PosY']):.4f}mm",
+                    "Top" if row["Side"] == "top" else "Bottom", f"{float(row['Rot']):g}"])
+print(f"JLCPCB files: {len(fitted)} parts in the bill of materials, {len(placed)} in the placement file"
+      + (f"; NO LCSC NUMBER for {no_lcsc}" if no_lcsc else "")
+      + (f"; MISMATCH between them: {sorted(fitted ^ placed)}" if fitted != placed else ""))
 
 # ---- summary: what was written, and the holes by size ----------------------------
 files = sorted(p for p in OUT.iterdir() if p.is_file())

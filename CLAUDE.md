@@ -101,7 +101,7 @@ of truth.
 | `KICAD_PY scripts/kicad/board.py` | Runs DRC on the board, including the comparison with the schematic |
 | `python scripts/kicad/export_images.py` | Re-exports the sheet images 21 to 25 and the board images 26 to 30 |
 | `python scripts/stackup_diagram.py` | Redraws the layer stack, image 31 |
-| `python scripts/kicad/export_fab.py` | Writes Gerbers, drill files, a position file, a bill of materials and a zip of the board files into `hardware/fab/` |
+| `python scripts/kicad/export_fab.py` | Writes Gerbers, drill files, a position file, a bill of materials, the JLCPCB-format BOM and placement file, and a zip of the board files into `hardware/fab/` |
 
 `KICAD_PY` is the Python inside KiCad, the only one that has the `pcbnew`
 module:
@@ -424,8 +424,11 @@ RF section:
   etching on its length by about 190 MHz. A first board may come out
   off-centre; the fix is to measure and adjust the length.
 - Two patches, 18 mm centre to centre, no structure between.
-- `hardware/fab/` still holds rev 0.1, as sent to PCBWay. Run `export_fab.py`
-  for rev 0.2 before ordering from JLCPCB.
+- `hardware/fab/` holds rev 0.2 (regenerated 2026-12-14), including
+  `heartbeat_radar-jlcpcb-bom.csv` and `-jlcpcb-cpl.csv` in JLCPCB's formats with
+  LCSC numbers. The rotations in the placement file are KiCad's, not corrected
+  for JLCPCB's conventions: every IC's pin 1 has to be checked in JLCPCB's
+  placement preview. Rev 0.1's files are in git history.
 
 ## Unknowns
 
