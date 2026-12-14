@@ -153,12 +153,28 @@ try:
     from keysight.ads import de
     from keysight.ads.de import db_uu
 
+    # The cells go into MCPtest_lib, so the MCPtest_wrk workspace has to be open in ADS.
+    # If no workspace is open, open it. One that is already open is left alone.
+    WRK = HERE.parent
+    try:
+        if de.workspace_is_open():
+            log("\na workspace is already open; drawing into", LIB)
+        else:
+            de.open_workspace(str(WRK))
+            log("\nopened workspace", WRK)
+    except Exception as e:  # noqa: BLE001
+        log("\ncould not check or open the workspace:", repr(e))
+
     def new_layout(cell):
         for i in range(1, 20):
             name = cell if i == 1 else f"{cell}_{i}"
             try:
                 return db_uu.create_layout(f"{LIB}:{name}:layout"), name
             except Exception as e:  # noqa: BLE001
+                if "not open" in str(e):
+                    raise RuntimeError(
+                        f"{LIB} is not open. In the ADS main window use File > Open > Workspace, "
+                        f"choose {WRK}, then run this script again.") from e
                 log(f"could not create {name}: {e!r}")
         raise RuntimeError("could not create a layout cell for " + cell)
 

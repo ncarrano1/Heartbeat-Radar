@@ -151,13 +151,63 @@ both versions of each structure, and writes `test03_result.txt` with the
 impedance each presents to the chip. In Data Display, open `test03_matching` and
 plot S(1,1) with S(3,3) (TX) and S(5,5) with S(7,7) (RX) on Smith charts: each
 pair should lie together. It also draws the Momentum cells for the next steps.
+The `MCPtest_wrk` workspace has to be open in ADS for that part; the script
+opens it if no workspace is open.
+
+**Result, 2026-12-14** (ADS 2027 circuit models; impedance seen by the chip with
+the far end in 50 ohm):
+
+| GHz | TX, RO4350B | TX, FR-4 | RX, RO4350B | RX, FR-4 |
+|---|---|---|---|---|
+| 23.750 | 113.3 + 8.5j | 108.6 + 17.3j | 104.2 + 38.9j | 96.7 + 42.3j |
+| 24.000 | 113.4 + 3.2j | 109.7 + 12.9j | 107.4 + 35.5j | 99.8 + 39.9j |
+| 24.125 | 113.2 + 0.6j | 110.0 + 10.6j | 108.9 + 33.6j | 101.3 + 38.5j |
+| 24.250 | 112.9 - 2.0j | 110.2 + 8.3j | 110.3 + 31.7j | 102.8 + 37.1j |
+| 24.500 | 111.8 - 7.1j | 110.2 + 3.7j | 113.0 + 27.4j | 105.6 + 34.0j |
+
+- A chip matched to Infineon's structure sees the FR-4 one as a -26 to -28 dB
+  reflection, which is 0.01 dB of loss. The structures pass this check.
+- The FR-4 structure at 24.5 GHz looks like Infineon's at about 24.0 GHz: ADS's
+  models make the FR-4 sections about 2 % shorter electrically than
+  `rf_design.py` does. That is 0.02 to 0.03 mm, less than the etching tolerance
+  and less than the doubt in the dielectric constant, so no dimension was
+  changed. Momentum decides which model is nearer.
+- Isolation stub: 751 + 3419j ohm on RO4350B, 493 + 1353j ohm on FR-4. Both are
+  an open circuit next to 50 ohm. The FR-4 figure is lower because the line is
+  lossier and the same 2 % short.
+- The 0.38 mm line: S11 below -34.9 dB from 22 to 26 GHz, so within 2 ohm of
+  50 ohm in ADS's model.
+- The five Momentum cells are drawn in `MCPtest_lib`: `fr4_patch`, `fr4_match_tx`,
+  `fr4_match_rx`, `ro4350_match_tx`, `ro4350_match_rx`. (A first run drew none,
+  because ADS had another workspace open.)
 
 ### 2. Momentum: the FR-4 patch
 
-Make an FR-4 substrate: air above; the `cond` layer, 35 µm copper, on 0.2104 mm
-of dielectric, Er 4.3, loss tangent 0.02; a ground plane below. Simulate the
-`fr4_patch` cell as the rev 0.1 patch was: Momentum Microwave, adaptive sweep 20
-to 28 GHz, 30 cells per wavelength, edge mesh on.
+The FR-4 substrate is `fr4_jlc7628` in `patch_lib`, next to `ro4350_10mil`, which
+it copies except for the dielectric (added 2026-12-14 by writing the files, not
+through the ADS editor):
+
+- Material `FR4_JLC7628`: Er 4.3, loss tangent 0.02, the values in
+  `rf_design.py`.
+- **Its "value at" frequency is 24.125 GHz, not the default 1 GHz.** The
+  material uses ADS's frequency-dependent (Svensson/Djordjevic) model, in which
+  Er falls as frequency rises. With a loss tangent of 0.02, an Er of 4.3 entered
+  at 1 GHz becomes about 4.13 at 24 GHz, which would move the patch up by about
+  450 MHz and hide the thing being checked. The number in `rf_design.py` is
+  meant at 24 GHz. (For RO4350B the same effect is 0.03 in Er, which is why it
+  did not matter in rev 0.1.)
+- Stack: air above; the `cond` layer, 35 µm copper, on 0.2104 mm of
+  `FR4_JLC7628`; a ground plane below. No copper roughness, as in the RO4350B
+  substrate, so Momentum's line loss will be a little below the estimate here.
+
+Both were opened in ADS on 2026-12-14 and show the intended values:
+
+![FR-4 substrate in the ADS substrate editor](images/32_fr4_substrate_ads.png)
+
+![FR-4 material in ADS Material Definitions](images/33_fr4_material_ads.png)
+
+Simulate the `fr4_patch` cell as the rev 0.1 patch was: Momentum Microwave,
+adaptive sweep 20 to 28 GHz, 30 cells per wavelength, edge mesh on.
 
 Wanted: resonance near 24.125 GHz, S11 below -10 dB from 24.0 to 24.25 GHz, and
 the gain and efficiency. If the resonance is off, changing the length by 0.03 mm
