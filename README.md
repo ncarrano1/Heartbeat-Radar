@@ -58,8 +58,9 @@ version was too expensive to build. Done so far:
   FR-4. Momentum puts the FR-4 patch at 24.09 GHz with a 667 MHz band for the
   assumed dielectric constant, and shows the FR-4 matching structures presenting
   the same impedance as Infineon's to within -30 dB. The FR-4 patch has 3.11 dBi
-  of gain against 6.05 dBi on RO4350B. The final copper, the patch with its bend
-  and line, is not yet simulated. See [RF section on FR-4](docs/fr4_rf_redesign.md).
+  of gain against 6.05 dBi on RO4350B. The final copper is simulated too: the
+  whole TX path has 2.12 dBi, and transmit to receive coupling is below -48 dB
+  in band. See [RF section on FR-4](docs/fr4_rf_redesign.md).
 
 Nothing has been built or measured. No fab has yet confirmed the layer stack
 or the design rules, and the final antenna copper has not been simulated. All
@@ -714,6 +715,9 @@ Still open before ordering, in full in `CLAUDE.md`:
   with ADS's microstrip models, and draws the cells for the FR-4 Momentum runs.
   Copy `scripts/kicad/rf_design.py` next to it, since it reads the dimensions
   from there.
+- `test04_fr4_final.py`: draws the final RF copper of rev 0.2, one path and the
+  TX and RX pair, as Momentum cells. Its outlines match the board file exactly.
+  Needs `rf_design.py` next to it, as test03 does.
 
 The scripts contain absolute paths to one machine's workspace and need editing
 before use elsewhere.
@@ -750,9 +754,10 @@ it. They need KiCad 10's `kicad-cli`, at the path set in `sch_writer.py`.
 ## Next steps
 
 1. Review the schematic and the board in the KiCad editors.
-2. Run the checks on the FR-4 RF copper in
-   [docs/fr4_rf_redesign.md](docs/fr4_rf_redesign.md): a circuit check in ADS,
+2. Done: the checks on the FR-4 RF copper in
+   [docs/fr4_rf_redesign.md](docs/fr4_rf_redesign.md), a circuit check in ADS,
    then Momentum on the patch, the matching structures and the final copper.
+   Regenerate `hardware/fab/` for rev 0.2 before ordering.
 3. Order rev 0.2 from JLCPCB: about $208 for five boards with two assembled
    ([docs/fab_inquiry.md](docs/fab_inquiry.md)).
 4. Write a Python simulator of the I and Q signals, so the heart-rate

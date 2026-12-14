@@ -305,8 +305,90 @@ and for RX:
 
 ### 4. Momentum: the final copper
 
-Once 2 and 3 are settled: the patch with its real feed, bend and line, as drawn on
-the board, which was already open for rev 0.1.
+The copper as it is on the board, drawn by `scripts/test04_fr4_final.py` (copy it
+next to `rf_design.py` in `MCPtest_wrk/claude`, then `%run` it in the ADS Python
+console as for test03). Its outlines were compared with the RF copper in
+`heartbeat_radar.kicad_pcb` from the taper start outwards and match exactly, for
+both TX and RX. It draws two cells in `patch_lib`:
+
+| Cell | What it is | Ports |
+|---|---|---|
+| `fr4_final_tx` | The whole TX path: matching structure, line, mitred corner, line up to the patch, patch | P1 at the chip end |
+| `fr4_final_pair` | The TX and RX paths together, 18 mm between the patch centres | P1 at the TX chip end, P2 at the RX one |
+
+Simulate both on `fr4_jlc7628` with the same settings as the patch, and add
+24.125 GHz as a single point to the frequency plan so the far field can be taken
+there.
+
+- `fr4_final_tx` answers whether the pieces still work once joined. S11 at the
+  chip end should give about 100 - 11j ohm, which is what the matching structure
+  presented with an ideal 50 ohm load in check 3; a large difference means the
+  corner or the line length is disturbing the match. Its far field gives the
+  gain of the whole path, to set against the patch's 3.11 dBi.
+- `fr4_final_pair` gives the coupling from the transmit path to the receive
+  path, S21. The rev 0.1 pair of patches gave 44.7 dB of isolation. The chip,
+  its ground pad, the stubs and the vias are not in the cell, so the two chip
+  ends face each other across 2.4 mm of bare board; the real board has grounded
+  copper there, and this figure is a pessimistic one.
+
+**Result, 2026-12-14** (Momentum Microwave on `fr4_jlc7628`; numbers read from
+the datasets).
+
+The whole TX path, `fr4_final_tx`:
+
+![Layout of the whole TX path](images/41_fr4_final_tx_layout.png)
+
+![S11 of the whole TX path at the chip end](images/42_fr4_final_tx_s11.png)
+
+| GHz | Impedance at the chip end | Target (check 3) | Reflection against the target | Loss from it |
+|---|---|---|---|---|
+| 24.000 | 107.2 - 23.8j | 100.8 - 9.6j | -22.5 dB | 0.02 dB |
+| 24.125 | 126.5 - 29.9j | 100.2 - 11.2j | -17.0 dB | 0.09 dB |
+| 24.250 | 140.9 - 50.6j | 99.5 - 12.8j | -12.8 dB | 0.24 dB |
+
+- The plot's S11 of -6 to -9 dB is against the 50 ohm port, not against the
+  chip. The structure is meant to present about 100 ohm, which alone reads as
+  -9.3 dB. The table measures against the target instead.
+- The joined path is closest to the target near 24.0 GHz and drifts off towards
+  24.25 GHz, where it costs 0.24 dB. That is the patch's narrow band seen
+  through 8 mm of line. Moving the best point up by 125 MHz would take about
+  0.015 mm off the patch length, less than etching holds and far less than the
+  doubt in Er, so nothing was changed. The comparison assumes the chip is matched
+  to the load Infineon's structure presents, which is the premise of the whole
+  method.
+- Far field at 24.1 GHz: gain 2.12 dBi, directivity 6.96 dBi, efficiency 32.8 %.
+  The patch alone gave 3.11 dBi, so the matching structure and the extra line
+  take 1.0 dB, which agrees with the 0.63 dB found for the structure plus about
+  4 mm more line. 24.125 GHz was in the sweep this time; 24.1 GHz was used to
+  match the earlier patch run, and the gain differs little between them.
+
+![Far field of the whole TX path](images/43_fr4_final_tx_far_field.png)
+
+![Antenna parameters of the whole TX path](images/44_fr4_final_tx_antenna_parameters.png)
+
+Both paths, `fr4_final_pair`:
+
+![Layout of both paths](images/45_fr4_final_pair_layout.png)
+
+![S-parameters of both paths](images/46_fr4_final_pair_sparams.png)
+
+- Coupling from the TX chip end to the RX chip end, S21: -48.6 dB at 24.0 GHz,
+  -56.2 dB at 24.125 GHz, and below -48 dB across 24.0 to 24.25 GHz. The rev 0.1
+  pair of patches gave 44.7 dB. The deep notch near 24.25 GHz is two coupling
+  routes cancelling and should not be relied on. Outside the band the worst is
+  -37.6 dB at 26.3 GHz.
+- The RX path at its chip end: 139 + 11j ohm at 24.125 GHz against a target of
+  105 + 14j, a reflection of -17.0 dB, the same behaviour as TX.
+- With port 1 driven and the RX path present, the gain is 2.05 dBi, against
+  2.12 dBi alone. The second antenna barely disturbs the first.
+
+![Far field of the pair, port 1 driven](images/47_fr4_final_pair_far_field.png)
+
+![Antenna parameters of the pair, port 1 driven](images/48_fr4_final_pair_antenna_parameters.png)
+
+With this the Momentum checks of the FR-4 copper are done. Not covered by any
+field simulation: the chip's pads, the isolation stubs and the vias. Not
+knowable before a board exists: FR-4's dielectric constant at 24 GHz.
 
 Send the results back and `rf_design.py` gets the corrections; `board.py --force`
 then redraws the board from them.

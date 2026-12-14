@@ -25,20 +25,23 @@ work done.
   On 2026-12-14 the test03 circuit check passed and Momentum put the FR-4 patch
   at 24.09 GHz with a 667 MHz band, as predicted, for the assumed Er 4.3.
   Momentum also shows the FR-4 matching structures presenting the same
-  impedance as Infineon's to within -30 dB, and gives the patch 3.11 dBi. No
-  dimension was changed. Still to run: the final copper in Momentum (patch
-  with its bend and line); the isolation stubs and the chip pad have no
-  Momentum check. **Next: Nick finishes the checks in `docs/fr4_rf_redesign.md`,
-  then reviews the board in KiCad, then orders from JLCPCB** (about $208 for 5 boards, 2 assembled). Rev 0.1 is in git
+  impedance as Infineon's to within -30 dB, and gives the patch 3.11 dBi. The
+  final copper was run too: the whole TX path has 2.12 dBi and sits within
+  -13 dB of the target impedance across 24.0 to 24.25 GHz (best near 24.0),
+  and TX to RX coupling is below -48 dB in band. No dimension was changed and
+  the Momentum checks are done; the isolation stubs, the chip pads and the
+  vias have no field check. **Next: Nick reviews the board in KiCad, then orders from JLCPCB** (about $208 for 5 boards, 2 assembled). Rev 0.1 is in git
   history, last at commit 58dc7c7.
 - No hardware exists and no Infineon evaluation kit will be bought.
 - Antenna work is done in Keysight ADS 2027 (Momentum) in a Parallels Windows
-  VM, by Nick. It resumes with the FR-4 checks (`scripts/test03_fr4_rf.py`).
+  VM, by Nick. It resumes with the FR-4 checks (`scripts/test03_fr4_rf.py`,
+  then `scripts/test04_fr4_final.py` for the final copper and the pair).
 
 ## Working rules
 
-- **Nick makes every git commit and push himself.** Write files into the repo
-  and tell him what changed. Do not commit, push, or amend.
+- **Claude may commit and push** (Nick said so on 2026-12-14; before that he
+  made every commit himself). Commit finished work to `main` and push it, with
+  a plain message saying what changed. Do not amend or force-push.
 - He wants to learn alongside the work, not only receive a finished result.
   Explain decisions briefly as they are made.
 - Scope is the heartbeat radar only. A car speed gun and multi-person sensing
@@ -384,8 +387,7 @@ RF section:
   assembly price needs files uploaded and none were. The LCSC part numbers
   and the substitutions are in `docs/fab_inquiry.md`. The radar chip and the
   USB-C connector are on pre-order there.
-- The FR-4 RF checks in `docs/fr4_rf_redesign.md`: `test03_fr4_rf.py` in ADS,
-  then Momentum on the patch, the matching structures and the final copper.
+- (Done 2026-12-14: the FR-4 RF checks in `docs/fr4_rf_redesign.md`.)
 - Whether the vias in the transceiver's exposed pad should be plugged.
 - Whether to open the solder mask over the RF lines as well as the patches.
 - The SWD header footprint, against the cable.
