@@ -19,7 +19,7 @@ test03_matching for Data Display. Ports:
 Plot S(1,1) with S(3,3), and S(5,5) with S(7,7), on one Smith chart each: the
 traces should lie on top of each other. S(9,9) with S(10,10) likewise.
 
-Part 2 draws NEW layout cells in MCPtest_lib for Momentum, on the "cond" layer, with
+Part 2 draws NEW layout cells in patch_lib for Momentum, on the "cond" layer, with
 pins. Nothing existing is modified:
     fr4_patch        FR-4 patch with a straight 4 mm feed, pin at the feed end
     fr4_match_tx     FR-4 TX structure plus 1 mm of 50 ohm line; P1 chip side, P2 line end
@@ -36,7 +36,9 @@ from pathlib import Path
 HERE = Path(r"C:/Users/nicholascarrano/MCPtest_wrk/claude")
 OUT = HERE / "test03_out"
 RESULT = HERE / "test03_result.txt"
-LIB = "MCPtest_lib"
+# patch_lib has the layout layers (cond, hole) and the substrates. MCPtest_lib has only
+# schematic layers, so a substrate there shows its layers as <undefined>.
+LIB = "patch_lib"
 lines = []
 
 
@@ -153,7 +155,7 @@ try:
     from keysight.ads import de
     from keysight.ads.de import db_uu
 
-    # The cells go into MCPtest_lib, so the MCPtest_wrk workspace has to be open in ADS.
+    # The cells go into patch_lib, so the MCPtest_wrk workspace has to be open in ADS.
     # If no workspace is open, open it. One that is already open is left alone.
     WRK = HERE.parent
     try:
@@ -183,6 +185,7 @@ try:
         k = 1e-3 * design.meter_to_uu_factor
         uu = lambda p: (p[0] * k, p[1] * k)
         layer = design.create_layer_id("cond")
+        log("  cond layer id in", name, "->", repr(layer))
         design.add_polygon(layer, [uu(p) for p in poly])
         for pin, at in pins:
             term = design.add_term(design.find_or_add_net(pin), pin)

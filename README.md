@@ -55,7 +55,9 @@ version was too expensive to build. Done so far:
   [Manufacturing](#manufacturing).
 - Rev 0.2 moves the board to JLCPCB's standard four-layer FR-4 stack. The
   patches, lines, matching structures and stubs have first-cut dimensions for
-  FR-4, not yet simulated. See [RF section on FR-4](docs/fr4_rf_redesign.md).
+  FR-4. Momentum puts the FR-4 patch at 24.09 GHz with a 667 MHz band for the
+  assumed dielectric constant; the matching structures and the final copper
+  are not yet simulated. See [RF section on FR-4](docs/fr4_rf_redesign.md).
 
 Nothing has been built or measured. No fab has yet confirmed the layer stack
 or the design rules, and the final antenna copper has not been simulated. All

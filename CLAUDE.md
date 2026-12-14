@@ -21,10 +21,12 @@ work done.
 - **Rev 0.2 is in progress (2026-12-14): the board moves to JLCPCB's standard
   FR-4 stack, JLC04121H-7628,** because PCBWay quoted the hybrid Rogers board
   (rev 0.1) at $1,306.42 for one bare board and Nick chose the FR-4 route. The
-  RF copper has first-cut FR-4 dimensions from `scripts/kicad/rf_design.py`,
-  not yet simulated. **Next: Nick runs the checks in `docs/fr4_rf_redesign.md`
-  (test03 in ADS, then Momentum), then reviews the board in KiCad, then orders
-  from JLCPCB** (about $208 for 5 boards, 2 assembled). Rev 0.1 is in git
+  RF copper has first-cut FR-4 dimensions from `scripts/kicad/rf_design.py`.
+  On 2026-12-14 the test03 circuit check passed and Momentum put the FR-4 patch
+  at 24.09 GHz with a 667 MHz band, as predicted, for the assumed Er 4.3. Still
+  to run: the patch's far field, the matching structures and the final copper
+  in Momentum. **Next: Nick finishes the checks in `docs/fr4_rf_redesign.md`,
+  then reviews the board in KiCad, then orders from JLCPCB** (about $208 for 5 boards, 2 assembled). Rev 0.1 is in git
   history, last at commit 58dc7c7.
 - No hardware exists and no Infineon evaluation kit will be bought.
 - Antenna work is done in Keysight ADS 2027 (Momentum) in a Parallels Windows
@@ -407,6 +409,10 @@ RF section:
   gaps, 0.38 mm feed. The model is calibrated on the rev 0.1 patch (4.07 by
   3.17 mm, inset 1.09 mm, 0.54 mm feed), which Momentum put at 24.2 GHz with
   6.05 dBi. Expected on FR-4: about 3.5 dBi and a -10 dB band of about 650 MHz.
+  Momentum on the FR-4 patch (2026-12-14, Er 4.3 assumed): 24.09 GHz, S11
+  -28.7 dB, band 23.76 to 24.43 GHz. Gain not read yet.
+- ADS: Momentum cells and substrates are in `patch_lib` of `MCPtest_wrk`.
+  `MCPtest_lib` has only schematic layers and cannot be used for Momentum.
 - An error of 0.15 in Er moves the patch by about 400 MHz, and 0.025 mm of
   etching on its length by about 190 MHz. A first board may come out
   off-centre; the fix is to measure and adjust the length.

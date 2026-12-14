@@ -177,15 +177,18 @@ the far end in 50 ohm):
   lossier and the same 2 % short.
 - The 0.38 mm line: S11 below -34.9 dB from 22 to 26 GHz, so within 2 ohm of
   50 ohm in ADS's model.
-- The five Momentum cells are drawn in `MCPtest_lib`: `fr4_patch`, `fr4_match_tx`,
-  `fr4_match_rx`, `ro4350_match_tx`, `ro4350_match_rx`. (A first run drew none,
-  because ADS had another workspace open.)
+- The five Momentum cells are `fr4_patch`, `fr4_match_tx`, `fr4_match_rx`,
+  `ro4350_match_tx` and `ro4350_match_rx`, drawn in `patch_lib`. The script first
+  drew them in `MCPtest_lib`, which cannot be used for Momentum: that library has
+  only schematic layers, so a substrate there shows `cond` and `hole` as
+  `<undefined>` and fails its check. The copies left in `MCPtest_lib` are unused.
 
 ### 2. Momentum: the FR-4 patch
 
 The FR-4 substrate is `fr4_jlc7628` in `patch_lib`, next to `ro4350_10mil`, which
 it copies except for the dielectric (added 2026-12-14 by writing the files, not
-through the ADS editor):
+through the ADS editor). ADS offers a cell only the substrates of
+its own library, which is why the test03 cells are in `patch_lib` too:
 
 - Material `FR4_JLC7628`: Er 4.3, loss tangent 0.02, the values in
   `rf_design.py`.
@@ -214,6 +217,25 @@ the gain and efficiency. If the resonance is off, changing the length by 0.03 mm
 moves it by about 230 MHz (longer is lower).
 
 It is worth running the same cell at Er 4.15 and 4.45 too, to see the real spread.
+
+**Result, 2026-12-14** (Momentum Microwave, `fr4_patch` on `fr4_jlc7628`, Er 4.3
+and loss tangent 0.02 at 24.125 GHz):
+
+![S11 of the FR-4 patch in Momentum](images/34_fr4_patch_s11.png)
+
+| | Predicted by `rf_design.py` | Momentum |
+|---|---|---|
+| Resonance | 24.10 GHz | 24.09 GHz, S11 -28.7 dB |
+| -10 dB band | about 650 MHz | 667 MHz, 23.76 to 24.43 GHz |
+| S11 at 24.0, 24.125, 24.25 GHz | | -20.2, -26.0, -15.8 dB |
+| Input impedance at 24.125 GHz | 50 ohm | 53.9 + 3.5j ohm |
+
+The patch is matched across the chip's whole band with the first-cut dimensions,
+so none were changed. The resonance sits 37 MHz below 24.125 GHz, which is
+0.005 mm of patch length and far below what etching can hold. This confirms the
+model against Momentum for the assumed Er; it says nothing about whether Er 4.3
+is right, which only a built board can show. Gain and efficiency (the far field)
+have not been read yet.
 
 ### 3. Momentum: the matching structures
 
