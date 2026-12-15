@@ -30,11 +30,12 @@ work done.
   -13 dB of the target impedance across 24.0 to 24.25 GHz (best near 24.0),
   and TX to RX coupling is below -48 dB in band. No dimension was changed and
   the Momentum checks are done; the isolation stubs, the chip pads and the
-  vias have no field check. **Ordering has started: on 2026-12-14 Nick pre-ordered 2 radar chips (LCSC
-  C2151599, $11.62 reference price) into his JLCPCB parts library, the only
-  part short on the assembly form. JLCPCB emails the confirmed price and lead
-  time within 48 hours. Next: when the chips are in the library, Nick places
-  the board and assembly order** (about $208 for 5 boards, 2 assembled), with
+  vias have no field check. **Ordering has started, but the radar chip is
+  not secured: Nick's JLCPCB pre-order of 2 (LCSC C2151599) was cancelled and
+  refunded, because JLCPCB could not source it. Suggested next, not yet
+  decided: buy it through JLCPCB's Global Sourcing (DigiKey had about 1,288 in
+  stock on 2026-12-15), then, once it is in his JLCPCB library, place the board
+  and assembly order** (about $208 for 5 boards, 2 assembled), with
   the settings in `docs/fab_inquiry.md`, and rechecks stock first. Rev 0.1 is in git
   history, last at commit 58dc7c7.
 - No hardware exists and no Infineon evaluation kit will be bought.

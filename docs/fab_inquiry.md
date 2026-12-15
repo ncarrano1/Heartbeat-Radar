@@ -373,6 +373,17 @@ $11.62 reference price) into his JLCPCB parts library. JLCPCB confirms the
 price and lead time by email within 48 hours. The board and assembly order
 waits for the chips to arrive there.
 
+**Update, 2026-12-15: the pre-order failed.** JLCPCB emailed that the chip is out
+of stock and could not be quoted, and refunded the $11.62. Other routes, from
+web search results and not yet tried:
+
+- JLCPCB Global Sourcing: JLCPCB buys from distributors such as DigiKey and
+  holds the parts for assembly. 9 to 20 business days by its help pages. Orders
+  cannot be cancelled or returned once paid.
+- Consignment: buy the chips and ship them to JLCPCB. Extra handling and import
+  charges apply, and support on Economic assembly is not confirmed.
+- DigiKey listed about 1,288 in stock at about $6.58 each.
+
 Settings chosen on the order form, which had changed since the estimate:
 
 | Setting | Value |
