@@ -30,7 +30,12 @@ work done.
   -13 dB of the target impedance across 24.0 to 24.25 GHz (best near 24.0),
   and TX to RX coupling is below -48 dB in band. No dimension was changed and
   the Momentum checks are done; the isolation stubs, the chip pads and the
-  vias have no field check. **Next: Nick reviews the board in KiCad, then orders from JLCPCB** (about $208 for 5 boards, 2 assembled). Rev 0.1 is in git
+  vias have no field check. **Ordering has started: on 2026-12-14 Nick pre-ordered 2 radar chips (LCSC
+  C2151599, $11.62 reference price) into his JLCPCB parts library, the only
+  part short on the assembly form. JLCPCB emails the confirmed price and lead
+  time within 48 hours. Next: when the chips are in the library, Nick places
+  the board and assembly order** (about $208 for 5 boards, 2 assembled), with
+  the settings in `docs/fab_inquiry.md`, and rechecks stock first. Rev 0.1 is in git
   history, last at commit 58dc7c7.
 - No hardware exists and no Infineon evaluation kit will be bought.
 - Antenna work is done in Keysight ADS 2027 (Momentum) in a Parallels Windows

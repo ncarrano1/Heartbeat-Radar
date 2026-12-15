@@ -365,6 +365,32 @@ Ways to cut it further, all design changes, none decided:
   accepts X5R.
 - Every extended part left off saves $3.07 of loading. U1 is optional.
 
+### Order settings and status (2026-12-14)
+
+The radar chip was the only part JLCPCB's assembly form showed as short; the
+USB-C connector was in stock by then. Nick pre-ordered 2 chips (C2151599,
+$11.62 reference price) into his JLCPCB parts library. JLCPCB confirms the
+price and lead time by email within 48 hours. The board and assembly order
+waits for the chips to arrive there.
+
+Settings chosen on the order form, which had changed since the estimate:
+
+| Setting | Value |
+|---|---|
+| Layers, thickness | 4, 1.2 mm |
+| Layer sequence | L1 `F_Cu.gtl`, L2 `In1_Cu.g1`, L3 `In2_Cu.g2`, L4 `B_Cu.gbl` |
+| Layer stackup | JLC04121H-7628 (the form notes the real thickness, 1.1212 mm) |
+| Surface finish, copper | ENIG, 1 oz outer, 0.5 oz inner |
+| Impedance control | No requirement |
+| Via covering | Plugged ("Tented" is no longer offered) |
+| Min via hole/diameter | 0.2 mm / (0.3/0.35 mm) |
+| Assembly | Economic, top side, 2 boards, confirm parts placement |
+| Assembly files | `heartbeat_radar-jlcpcb-bom.csv`, `heartbeat_radar-jlcpcb-cpl.csv` |
+
+Still to check when the order is placed: stock of every part again, pin 1 of
+each IC in the placement preview, and how "Plugged" treats the open vias in the
+ground pads of U5 and U8.
+
 ## Sunstone: what its site shows
 
 ASC Sunstone, Oregon, USA. Read from sunstone.com and its OneQuote form on
