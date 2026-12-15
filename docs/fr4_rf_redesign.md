@@ -98,14 +98,14 @@ patch, matched at a 1.09 mm inset in Momentum, calibrates that too.
 | Feed, gaps | 0.54, 0.20 mm | 0.38, 0.20 mm |
 | -10 dB band | 480 MHz (Momentum) | 667 MHz (Momentum; estimate was 650) |
 | Radiation efficiency | 76 % (Momentum) | 40.5 % (Momentum; estimate was 42) |
-| Gain | 6.05 dBi (Momentum) | 3.11 dBi (Momentum; estimate was 3.5) |
+| Gain | 6.05 dBi (Momentum) | 3.14 dBi (Momentum; estimate was 3.5) |
 
 The Momentum figures are from the checks below. Both gains include the 4 mm of
 feed line drawn with the patch.
 
 ## What FR-4 costs, and why the radar still works
 
-- **2.9 dB less gain per antenna** (Momentum: 3.11 dBi against 6.05 dBi), because
+- **2.9 dB less gain per antenna** (Momentum: 3.14 dBi against 6.05 dBi), because
   FR-4 absorbs more than half the power the patch takes in. That figure already
   includes 4 mm of the feed line.
 - **About 0.4 dB more per antenna** in the rest of the path: 0.24 dB in the
@@ -242,20 +242,20 @@ so none were changed. The resonance sits 37 MHz below 24.125 GHz, which is
 model against Momentum for the assumed Er; it says nothing about whether Er 4.3
 is right, which only a built board can show.
 
-Far field at 24.1 GHz, the resonance (the far field can be computed only at a
-frequency Momentum solved, and 24.125 GHz was not one):
+Far field at 24.125 GHz, the centre of the chip's band (first taken at 24.1 GHz,
+where it gave 3.11 dBi; the point was added to the sweep afterwards):
 
-| | Rev 0.1, RO4350B, at 24.2 GHz | Estimate for FR-4 | Rev 0.2, FR-4, at 24.1 GHz |
+| | Rev 0.1, RO4350B, at 24.2 GHz | Estimate for FR-4 | Rev 0.2, FR-4, at 24.125 GHz |
 |---|---|---|---|
-| Directivity | 7.27 dBi | about 7 dBi | 7.04 dBi |
-| Gain | 6.05 dBi | about 3.5 dBi | 3.11 dBi |
+| Directivity | 7.27 dBi | about 7 dBi | 7.06 dBi |
+| Gain | 6.05 dBi | about 3.5 dBi | 3.14 dBi |
 | Radiation efficiency | 75.5 % | about 42 % | 40.5 % |
 | Beam peak | 12 degrees off boresight | | 13 degrees off boresight |
 
 The gain is 0.4 dB below the estimate. The estimate was for the patch alone;
 Momentum's figure includes the loss of the 4 mm feed line in the cell.
 
-![Far field and currents of the FR-4 patch at 24.1 GHz](images/39_fr4_patch_far_field.png)
+![Far field and currents of the FR-4 patch at 24.125 GHz](images/39_fr4_patch_far_field.png)
 
 ![Antenna parameters of the FR-4 patch](images/40_fr4_patch_antenna_parameters.png)
 
@@ -324,7 +324,7 @@ there.
   chip end should give about 100 - 11j ohm, which is what the matching structure
   presented with an ideal 50 ohm load in check 3; a large difference means the
   corner or the line length is disturbing the match. Its far field gives the
-  gain of the whole path, to set against the patch's 3.11 dBi.
+  gain of the whole path, to set against the patch's 3.14 dBi.
 - `fr4_final_pair` gives the coupling from the transmit path to the receive
   path, S21. The rev 0.1 pair of patches gave 44.7 dB of isolation. The chip,
   its ground pad, the stubs and the vias are not in the cell, so the two chip
@@ -357,7 +357,7 @@ The whole TX path, `fr4_final_tx`:
   to the load Infineon's structure presents, which is the premise of the whole
   method.
 - Far field at 24.125 GHz: gain 2.14 dBi, directivity 6.99 dBi, efficiency
-  32.7 %. The patch alone gave 3.11 dBi at 24.1 GHz, so the matching structure
+  32.7 %. The patch alone gave 3.14 dBi, so the matching structure
   and the extra line take 1.0 dB, which agrees with the 0.63 dB found for the
   structure plus about 4 mm more line. (At 24.1 GHz the same cell gave
   2.12 dBi, so the choice of frequency hardly matters.)

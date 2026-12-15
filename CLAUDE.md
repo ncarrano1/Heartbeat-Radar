@@ -25,7 +25,7 @@ work done.
   On 2026-12-14 the test03 circuit check passed and Momentum put the FR-4 patch
   at 24.09 GHz with a 667 MHz band, as predicted, for the assumed Er 4.3.
   Momentum also shows the FR-4 matching structures presenting the same
-  impedance as Infineon's to within -30 dB, and gives the patch 3.11 dBi. The
+  impedance as Infineon's to within -30 dB, and gives the patch 3.14 dBi. The
   final copper was run too: the whole TX path has 2.14 dBi and sits within
   -13 dB of the target impedance across 24.0 to 24.25 GHz (best near 24.0),
   and TX to RX coupling is below -48 dB in band. No dimension was changed and
@@ -415,8 +415,8 @@ RF section:
   3.17 mm, inset 1.09 mm, 0.54 mm feed), which Momentum put at 24.2 GHz with
   6.05 dBi. Expected on FR-4: about 3.5 dBi and a -10 dB band of about 650 MHz.
   Momentum on the FR-4 patch (2026-12-14, Er 4.3 assumed): 24.09 GHz, S11
-  -28.7 dB, band 23.76 to 24.43 GHz, gain 3.11 dBi, directivity 7.04 dBi,
-  efficiency 40.5 % at 24.1 GHz. About 7 dB less signal in the round trip than
+  -28.7 dB, band 23.76 to 24.43 GHz, gain 3.14 dBi, directivity 7.06 dBi,
+  efficiency 40.5 % at 24.125 GHz. About 7 dB less signal in the round trip than
   rev 0.1, leaving about 71 dB over thermal noise.
 - ADS: Momentum cells and substrates are in `patch_lib` of `MCPtest_wrk`.
   `MCPtest_lib` has only schematic layers and cannot be used for Momentum.

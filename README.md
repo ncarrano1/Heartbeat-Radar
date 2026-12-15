@@ -57,7 +57,7 @@ version was too expensive to build. Done so far:
   patches, lines, matching structures and stubs have first-cut dimensions for
   FR-4. Momentum puts the FR-4 patch at 24.09 GHz with a 667 MHz band for the
   assumed dielectric constant, and shows the FR-4 matching structures presenting
-  the same impedance as Infineon's to within -30 dB. The FR-4 patch has 3.11 dBi
+  the same impedance as Infineon's to within -30 dB. The FR-4 patch has 3.14 dBi
   of gain against 6.05 dBi on RO4350B. The final copper is simulated too: the
   whole TX path has 2.14 dBi, and transmit to receive coupling is below -48 dB
   in band. See [RF section on FR-4](docs/fr4_rf_redesign.md).
@@ -252,7 +252,7 @@ board can confirm.
 | Patch | 4.07 x 3.17 mm | 3.82 x 2.96 mm |
 | Resonance | 24.2 GHz | 24.09 GHz |
 | -10 dB band | about 480 MHz | 667 MHz |
-| Patch gain | 6.05 dBi | 3.11 dBi |
+| Patch gain | 6.05 dBi | 3.14 dBi |
 | Radiation efficiency | 75.5 % | 40.5 % |
 | Gain of the whole path, chip to air | not simulated | 2.14 dBi |
 | Transmit to receive coupling in band | -44.7 dB (patches only) | below -48 dB (whole paths) |
@@ -263,7 +263,7 @@ The FR-4 patch alone, return loss and far field at resonance:
 
 ![Antenna parameters of the FR-4 patch](docs/images/40_fr4_patch_antenna_parameters.png)
 
-Far field and surface currents of the patch at 24.1 GHz:
+Far field and surface currents of the patch at 24.125 GHz:
 
 ![Far field and currents of the FR-4 patch](docs/images/39_fr4_patch_far_field.png)
 
@@ -398,7 +398,7 @@ That margin is against thermal noise only. It does not include flicker noise,
 which is far higher than thermal noise below a few hertz, or noise carried in by
 leakage. Even a 40 dB penalty from those would leave about 38 dB.
 
-**On the FR-4 board (rev 0.2)** the simulated patch gain is 3.11 dBi, not
+**On the FR-4 board (rev 0.2)** the simulated patch gain is 3.14 dBi, not
 6.05 dBi, and the matching structures and lines lose about 0.4 dB more per
 antenna. That is about 7 dB less in the round trip: a received power near
 -72 dBm, a heartbeat component near -88 dBm, and about 71 dB over thermal noise.
