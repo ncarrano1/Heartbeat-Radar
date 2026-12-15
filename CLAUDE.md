@@ -30,8 +30,8 @@ work done.
   -13 dB of the target impedance across 24.0 to 24.25 GHz (best near 24.0),
   and TX to RX coupling is below -48 dB in band. No dimension was changed and
   the Momentum checks are done; the isolation stubs, the chip pads and the
-  vias have no field check. **Ordering has started, but the radar chip is
-  not secured: Nick's JLCPCB pre-order of 2 (LCSC C2151599) was cancelled and
+  vias have no field check. **Ordering is on hold: Nick said on 2026-12-15
+  that he is not ordering yet. The radar chip is not secured: Nick's JLCPCB pre-order of 2 (LCSC C2151599) was cancelled and
   refunded, because JLCPCB could not source it. Suggested next, not yet
   decided: buy it through JLCPCB's Global Sourcing (DigiKey had about 1,288 in
   stock on 2026-12-15), then, once it is in his JLCPCB library, place the board
@@ -105,7 +105,9 @@ of truth.
 | `python scripts/kicad/rf_design.py` | Prints the FR-4 dimensions of the RF copper and the numbers behind them. `board.py` and the patch footprint take their RF numbers from it |
 | `python scripts/kicad/patch_footprint.py` | Rewrites the patch footprint from `rf_design.py` (`board.py --force` does this too) |
 | `KICAD_PY scripts/kicad/board.py` | Runs DRC on the board, including the comparison with the schematic |
-| `python scripts/kicad/export_images.py` | Re-exports the sheet images 21 to 25 and the board images 26 to 30 |
+| `python scripts/kicad/export_images.py` | Re-exports the sheet images 21 to 25 and the board images 26 to 30 and 49 |
+| `python scripts/kicad/housing_render.py` | Models the concept housing round a temporary copy of the board and renders images 50 and 51 |
+| `python scripts/test_setup_diagram.py` | Redraws the test setup concept, image 52 |
 | `python scripts/stackup_diagram.py` | Redraws the layer stack, image 31 |
 | `python scripts/kicad/export_fab.py` | Writes Gerbers, drill files, a position file, a bill of materials, the JLCPCB-format BOM and placement file, and a zip of the board files into `hardware/fab/` |
 
@@ -134,7 +136,7 @@ module:
 
 | Ref | Part | Package | Notes |
 |---|---|---|---|
-| U5 | Infineon BGT24LTR11N16 | TSNP-16-9, 2.4 x 2.4 mm | Custom symbol and footprint, checked against the datasheet |
+| U5 | Infineon BGT24LTR11N16 | TSNP-16-9, 2.4 x 2.4 mm | Custom symbol and footprint, checked against the datasheet. Its 3D model in `hardware/lib/heartbeat_radar.3dshapes` is a plain body for pictures |
 | U7 | TI ADS131M02IPWR | TSSOP-20 | Custom symbol, checked against TI's pin table |
 | U6 | TI OPA2388IDR | SOIC-8 | Custom symbol. One half per channel |
 | U2, U3, U4 | TI LP5907MFX-3.3/NOPB | SOT-23-5 | TPS7A20 is a pin-compatible alternative, and TI now points to it |

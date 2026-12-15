@@ -48,3 +48,7 @@ out = REPO / "docs" / "images" / "30_board_3d.png"
 subprocess.run([KICAD_CLI, "pcb", "render", "--side", "top", "--quality", "high", "--background", "opaque",
                 "-w", "1500", "-h", "1900", "--zoom", "0.95", "-o", str(out), str(PCB)], check=True, capture_output=True)
 print("wrote", out.relative_to(REPO))
+out = REPO / "docs" / "images" / "49_board_3d_perspective.png"
+subprocess.run([KICAD_CLI, "pcb", "render", "--perspective", "--quality", "high", "--background", "opaque", "--rotate", "-48,0,32",
+                "-w", "1900", "-h", "1400", "--zoom", "0.72", "-o", str(out), str(PCB)], check=True, capture_output=True)
+print("wrote", out.relative_to(REPO))

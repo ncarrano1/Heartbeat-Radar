@@ -3,6 +3,10 @@
 A 24 GHz continuous-wave radar board with custom patch antennas that measures
 one person's breathing and heart rate from 1 to 2 m away, without contact.
 
+![The board, rev 0.2, rendered in KiCad](docs/images/49_board_3d_perspective.png)
+
+The rev 0.2 board, rendered from its KiCad file. It has not been built yet.
+
 ## How it works
 
 The board transmits a steady 24 GHz tone and receives the reflection from the
@@ -580,6 +584,41 @@ reference. It is fed from the analog rail, not the digital one, so the two
 DAC outputs do not carry digital noise into the tuning voltage or the ADC
 reference.
 
+## Housing and test setup (concept)
+
+Concepts for the first tests. Nothing here has been built, and the antennas
+have not been simulated with the housing in front of them.
+
+![Housing, exploded view](docs/images/50_housing_exploded.png)
+
+![Housing, assembled](docs/images/51_housing_assembled.png)
+
+The housing is a 3D-printed box, 50 x 62.5 x 17.1 mm, with an opening for the
+USB-C plug. The antennas look out through the cover, so its thickness is part of
+the radio design:
+
+- **The cover is 3.8 mm thick,** half a wavelength in the plastic at
+  24.125 GHz. The reflections from its two faces then cancel. This assumes a
+  dielectric constant of 2.7, typical of ABS or PLA printed solid.
+- **It sits 6.2 mm above the board,** half a wavelength in air. That also
+  clears the programming header, the tallest part at 4.5 mm.
+- **No metal goes in front of the antennas.**
+
+| Cover | Reflected | Lost, one way |
+|---|---|---|
+| 2 mm, an ordinary printed wall | -6.8 dB | 1.1 dB |
+| 3.8 mm | below -19 dB for a dielectric constant of 2.5 to 3.0 | about 0.2 dB |
+
+These come from the formula for a flat sheet far from the antenna, with a loss
+tangent of 0.01 assumed. This cover is close to the patches, so it may also
+shift their resonance. Test the board bare first, then with the cover.
+
+![Test setup concept](docs/images/52_test_setup_concept.png)
+
+The radar stands at chest height, 1.5 m from one seated person, and leans back
+13 degrees, because the simulated beam tilts 13 degrees towards the USB end. A
+pulse oximeter or chest strap records at the same time, to compare against.
+
 ## Schematic
 
 The schematic is in `hardware/`, drawn in KiCad 10. It has a root sheet and
@@ -772,6 +811,9 @@ Still open before ordering, in full in `CLAUDE.md`:
   with ADS's microstrip models, and draws the cells for the FR-4 Momentum runs.
   Copy `scripts/kicad/rf_design.py` next to it, since it reads the dimensions
   from there.
+- `test_setup_diagram.py`: draws the test setup concept.
+- `kicad/housing_render.py`: models the concept housing round the board and
+  renders it with KiCad.
 - `test04_fr4_final.py`: draws the final RF copper of rev 0.2, one path and the
   TX and RX pair, as Momentum cells. Its outlines match the board file exactly.
   Needs `rf_design.py` next to it, as test03 does.
@@ -809,6 +851,8 @@ it. They need KiCad 10's `kicad-cli`, at the path set in `sch_writer.py`.
   the others use.
 
 ## Next steps
+
+Ordering is on hold (2026-12-15).
 
 1. Review the schematic and the board in the KiCad editors.
 2. Done: the checks on the FR-4 RF copper in

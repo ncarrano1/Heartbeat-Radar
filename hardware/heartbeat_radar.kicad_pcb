@@ -12525,6 +12525,17 @@
 			(uuid "9df39064-0b29-45c6-b4e2-11d8abfabe65")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/lib/heartbeat_radar.3dshapes/BGT24LTR11N16.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")

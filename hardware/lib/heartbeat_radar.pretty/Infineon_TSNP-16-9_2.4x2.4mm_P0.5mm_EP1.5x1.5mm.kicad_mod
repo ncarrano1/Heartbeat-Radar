@@ -363,4 +363,15 @@
 		(uuid "1f3707bb-cdff-4608-97f4-93b09c2bbc91")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/heartbeat_radar.3dshapes/BGT24LTR11N16.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

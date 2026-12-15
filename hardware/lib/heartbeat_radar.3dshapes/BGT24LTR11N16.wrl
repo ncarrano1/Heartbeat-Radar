@@ -1,0 +1,9 @@
+#VRML V2.0 utf8
+# BGT24LTR11N16, TSNP-16-9: 2.4 x 2.4 x 0.73 mm (datasheet V1.33, Figure 3). Plain body, for pictures only.
+# Units are 0.1 inch, as KiCad expects. The light square marks pin 1.
+Transform { translation 0.00000 0.00000 0.14370 children [ Shape {
+  appearance Appearance { material Material { diffuseColor 0.13 0.13 0.14 specularColor 0.25 0.25 0.25 shininess 0.2 ambientIntensity 0.3 } }
+  geometry Box { size 0.94488 0.94488 0.28740 } } ] }
+Transform { translation 0.31496 -0.31496 0.28839 children [ Shape {
+  appearance Appearance { material Material { diffuseColor 0.8 0.8 0.78 specularColor 0.1 0.1 0.1 shininess 0.1 ambientIntensity 0.3 } }
+  geometry Box { size 0.11024 0.11024 0.00197 } } ] }
