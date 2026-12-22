@@ -36,8 +36,8 @@ work done.
   after a pre-order under C2151599 was cancelled. The JLCPCB parts file uses
   C534254. When he orders, he places the board and assembly order** (JLCPCB's quote of 2026-12-22 for 5 boards, 2 assembled,
   1.6 mm, Economic assembly: $156.31, or $252.57 delivered by DHL with US duty, read at
-  checkout. One coupon per order, chosen only after "Submit Order". In the cart,
-  `heartbeat_radar_fab_Y15` is the corrected board; `Y14` predates the U3 fix. At 1.2 mm JLCPCB assembles only as Standard, estimated at
+  checkout. One coupon per order, and none confirmed for this one. The cart
+  holds the corrected board, `heartbeat_radar_fab_Y15`. At 1.2 mm JLCPCB assembles only as Standard, estimated at
   $310 to $340 delivered. Thickness not decided), with
   the settings in `docs/fab_inquiry.md`, and rechecks stock first. Rev 0.1 is in git
   history, last at commit 58dc7c7.

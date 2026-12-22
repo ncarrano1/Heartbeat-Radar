@@ -507,19 +507,20 @@ coupon.** Both were read in its desktop app with the corrected files (U3 enabled
 
 - **Pick DHL.** UPS, the default, comes to $268.99 and FedEx to $268.46. Shipping
   depends on the delivery address.
-- **One coupon per order.** JLCPCB's help page says coupons cannot be combined, and
-  that a PCB coupon and an assembly coupon are separate types. The coupon is chosen
-  on the payment page, which appears only after "Submit Order", so none has been
-  tested on this order. A $15 assembly coupon would give about $237.57. A $20 one
-  needs an order over $100, and assembly alone is $93.42, so it may not be offered;
-  if it is, about $232.57.
+- **One coupon per order, and none confirmed for this one.** JLCPCB's help page says
+  coupons cannot be combined, and that a PCB coupon and an assembly coupon are
+  separate types. The cart applied a $20 assembly coupon by itself while two copies
+  of the board were ticked, but shows no coupon for one copy. That fits the coupon's
+  $100 minimum, since assembly for one copy is $93.42. The $15 assembly coupon has no
+  such minimum and would give about $237.57, but neither the cart nor the checkout
+  page showed it. Look for it on the payment page, after "Submit Order".
 - **No sales tax line is shown.** JLCPCB charged 10.25 % on earlier orders, which
   would be about $16 here. Check the payment page for it.
 - An earlier version of this section said about $185, which left out duty and the
   fee. The $208 estimate of 2026-12-14 left them out too. A later one said $260 to
   $270, which included sales tax.
-- The cart holds two copies of the board. **`heartbeat_radar_fab_Y15` is the
-  corrected one. `Y14` is from before the U3 fix and should not be ordered.**
+- The cart holds the corrected board only, `heartbeat_radar_fab_Y15`. The copy from
+  before the U3 fix, `Y14`, was removed on 2026-12-22.
 - **At 1.2 mm, as the board file is drawn, the estimate is about $310 to $340
   delivered.** JLCPCB does not offer Economic assembly at 1.2 mm, and Standard costs
   more and grows the board to 71 x 71.5 mm with break-off rails.
