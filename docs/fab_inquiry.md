@@ -459,6 +459,31 @@ connector at the bottom: U1 bottom left; U2, U3, U4 top left; U5 top left; U6
 bottom right; U7 top right; U8 top right; Q1 bottom right; J2 top left; J1 opening
 towards the bottom edge.
 
+### Chip recheck against the datasheets (2026-12-22)
+
+Every pin of U1 to U8, Q1, J1, J2 and Y1 was read from the board file and compared
+with the maker's datasheet for the part JLCPCB would fit. **No wiring, pinout or
+footprint error was found**, and the board matches the schematic on every one of
+these pins. U1 is TECH PUBLIC's copy of the ST part; its pinout is the same as ST's.
+J2 was compared with the pinout Nick gave, not tried with the cable.
+
+**One open issue: the order the supplies come up.** ST's datasheet (DS11451,
+section 3.9) says VDDA must stay below VDD + 0.3 V while VDD is below 1 V. Here VDDA
+comes from `+3V3_A` and VDD from `+3V3_D`, which has about twice the capacitance and
+so probably rises more slowly. A simple model puts VDDA 0 to 1.9 V ahead for some
+tens of microseconds, depending on the two regulators. It is an estimate: TI does not
+give the start-up current closely enough to say more. Damage is unlikely, but it is
+outside ST's rule. Proposed fix, not made: take U3's enable pin (3) from `+3V3_D`
+instead of `+5V`, so the analog rail starts after the digital one.
+
+Two points for the firmware and bring-up:
+
+- The crystal (70 kohm, 7 pF, 1 pF shunt) needs about 0.76 uA/V. That is just over
+  the STM32's medium-low drive setting (0.75), so use medium-high (LSEDRV = 10).
+- DIV_OUT's guaranteed high level, 2.4 V, is only 0.04 V above the STM32's strictest
+  input limit (0.7 x VDD at 3.37 V), and 0.49 V above ST's design figure. It should
+  work, but look at it first if the divider count is unreliable.
+
 ### Quote (2026-12-22)
 
 **JLCPCB's price is $156.31 for 5 boards with 2 assembled, before shipping, duty

@@ -370,6 +370,10 @@ RF section:
 ## Open before ordering
 
 - Nick's review of the schematic and the board in KiCad.
+- **Supply order (found 2026-12-22, not fixed):** the STM32's VDDA can lead VDD by
+  more than the 0.3 V ST allows while VDD is below 1 V. Proposed fix: U3 pin 3 (EN)
+  from `+3V3_D` instead of `+5V`. The same recheck found no pin or footprint error in
+  any chip. Details in `docs/fab_inquiry.md`, "Chip recheck".
 - A fab that can build it within budget. `docs/fab_inquiry.md` holds the
   stack, the rules, the questions, what three fabs' sites showed and PCBWay's
   quote; `hardware/fab/` holds the files. **PCBWay reviewed the hybrid board
@@ -475,8 +479,9 @@ manufacturers and not saved in the repository:
 - TI ADS131M02, SBAS853A
 - TI OPA2388, SBOS777D
 - ST STM32L432KC, DS11451 Rev 4
-- Infineon BSS209PW, preliminary datasheet dated 2001-12-05
+- Infineon BSS209PW, Rev 1.32 (2011-07-13)
+- ST USBLC6-2, DS4260 Rev 7, and TECH PUBLIC's USBLC6-2SC6, the copy JLCPCB fits
+- GCT USB4105 drawing, Rev B4
 
-The USBLC6-2SC6 pin functions come from KiCad's library symbol; ST's datasheet
-has not been read. If a file is missing, ask Nick for it or fetch it from the
+If a file is missing, ask Nick for it or fetch it from the
 manufacturer.
