@@ -17,7 +17,7 @@ work done.
 - Both were drafted by script and checked only through KiCad's command-line
   tools (ERC, DRC, netlist export, plots). **Nick has not yet reviewed either
   in the KiCad editors.** PCBWay has seen the files but has not confirmed the
-  stack or the rules. The RF copper has not been simulated. See "Open before ordering".
+  stack or the rules. See "Open before ordering".
 - **Rev 0.2 is in progress (2026-12-14): the board moves to JLCPCB's standard
   FR-4 stack, JLC04121H-7628,** because PCBWay quoted the hybrid Rogers board
   (rev 0.1) at $1,306.42 for one bare board and Nick chose the FR-4 route. The
@@ -146,7 +146,7 @@ module:
 | J1 | USB-C receptacle, USB 2.0, 16 pin | GCT USB4105 footprint | Placeholder choice. The board height puts its face flush with the bottom edge |
 | AE1, AE2 | Patch antennas | `Antenna_Patch_24GHz_Inset`, project library | Copper only. Solder mask is opened over the patches |
 | R5, R19 | 0 ohm links, not fitted | `R_0603_1608Metric_SharedPad`, project library | No courtyard: each sits with one pad on top of a pad of R4 or R17 |
-| J2 | SWD header, 2x5, 1.27 mm | Vertical surface-mount footprint | Footprint not confirmed against Nick's cable |
+| J2 | SWD header, 2x5, 1.27 mm | Vertical surface-mount footprint | Footprint matches Amphenol 20021121-00010C4LF (C150517). No key. Not tried with Nick's cable |
 | Y1 | 32.768 kHz crystal | 3.2 x 1.5 mm | No part chosen. Load capacitors assume a 7 pF crystal |
 | FB1 | Ferrite bead, 220 ohm at 100 MHz | 0603 | No part chosen |
 
@@ -394,7 +394,12 @@ RF section:
   fees and parts worked out from its fee table and part pages, since its
   assembly price needs files uploaded and none were. The LCSC part numbers
   and the substitutions are in `docs/fab_inquiry.md`. The radar chip and the
-  USB-C connector are on pre-order there.
+  USB-C connector are on pre-order there; C3025063 is an in-stock
+  replacement for the connector (checked 2026-12-22, full stock table in
+  `docs/fab_inquiry.md`).
+- **USB plug-in spike (found 2026-12-22):** a simple model puts 6.4 to 6.7 V on
+  the LP5907 inputs, over their 6 V maximum. Proposed fix, not decided: a 1 ohm
+  0603 resistor in place of FB1.
 - (Done 2026-12-14: the FR-4 RF checks in `docs/fr4_rf_redesign.md`.)
 - Whether the vias in the transceiver's exposed pad should be plugged.
 - Whether to open the solder mask over the RF lines as well as the patches.

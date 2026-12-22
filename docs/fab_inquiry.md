@@ -402,6 +402,47 @@ Still to check when the order is placed: stock of every part again, pin 1 of
 each IC in the placement preview, and how "Plugged" treats the open vias in the
 ground pads of U5 and U8.
 
+### Stock check and board review (2026-12-22)
+
+For 2 assembled boards. Read from JLCPCB's part pages, except where marked LCSC
+(its sister distributor; the two agreed closely on the parts read from both).
+
+| Ref | LCSC number | Stock | Enough? |
+|---|---|---|---|
+| U5 radar chip | C2151599 | **0, pre-order only** | **No.** The last pre-order was cancelled |
+| J1 USB-C | C3020560 | **5, pre-order with a minimum of 8** | **No.** C3025063 replaces it |
+| J1 alternative, USB4105-GF-A-060 | C3025063 | 2,885 | Yes |
+| U8 STM32 | C1337280 | 83, of which 42 can be ordered | Yes, thin |
+| Q1 | C151491 | 218 | Yes |
+| U7 ADC | C2922448 | 7,023 | Yes |
+| U6 op-amp | C1517414 | 9,231 | Yes |
+| U2 to U4 regulators | C80670 | 32,780 | Yes |
+| U1 ESD | C2827654 | 208,052 | Yes |
+| J2 header | C150517 | 9,945 | Yes |
+| Y1 crystal | C19723462 | 3,070 | Yes |
+| FB1 bead | C113025 | 9,554 | Yes |
+| 2.2 uF X7R | C337443 | 9,957 | Yes |
+| The other 16 resistor and capacitor lines | see the BOM | 11,030 or more each (LCSC) | Yes |
+
+Checked against the makers' drawings:
+
+- C3025063 is the same GCT connector with 0.60 mm shell stakes instead of
+  0.95 mm. The board footprint is the one GCT recommends for all lengths.
+- C150517 matches the J2 footprint: 6.30 mm over the pads, 2.40 mm long, same
+  pin order, no locating posts. It has no shroud or key, so the cable can be
+  plugged in backwards.
+
+Open finding: **USB plug-in spike.** The regulators' inputs have an absolute
+maximum of 6 V. A simple model of plugging into a live port (5.25 V, 0.3 to 2 m
+cable, FB1, about 7 uF of effective ceramic) peaks at 6.4 to 6.7 V. With 1 ohm in
+series it does not overshoot. FB1 replaced by a 1 ohm 0603 resistor would do it
+without a layout change, at about 0.13 V drop. Not decided.
+
+Where pin 1 (or the opening) must be in JLCPCB's placement preview, with the USB
+connector at the bottom: U1 bottom left; U2, U3, U4 top left; U5 top left; U6
+bottom right; U7 top right; U8 top right; Q1 bottom right; J2 top left; J1 opening
+towards the bottom edge.
+
 ## Sunstone: what its site shows
 
 ASC Sunstone, Oregon, USA. Read from sunstone.com and its OneQuote form on
