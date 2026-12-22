@@ -458,6 +458,34 @@ connector at the bottom: U1 bottom left; U2, U3, U4 top left; U5 top left; U6
 bottom right; U7 top right; U8 top right; Q1 bottom right; J2 top left; J1 opening
 towards the bottom edge.
 
+### Quote (2026-12-22)
+
+For 5 boards with 2 assembled. The rev 0.2 zip was uploaded to JLCPCB's quote
+page, without signing in; nothing was ordered or saved to a cart. JLCPCB read it
+as four layers, 45 x 57.5 mm. **The board and shipping prices are JLCPCB's own.
+The assembly and parts figures are worked out** from its fee table and that day's
+part prices, because its assembly step needs a signed-in account.
+
+**Economic assembly is not offered at 1.2 mm,** which the 2026-12-14 estimate
+wrongly assumed. The form offers it at 1.6 mm with stack JLC04161H-7628, ENIG and
+0.2 mm vias.
+
+| | 1.6 mm, Economic | 1.2 mm as drawn, Standard |
+|---|---|---|
+| 5 bare boards | $62.89 | $63.73 |
+| Assembly fees | $57.53 | about $85 to $101 |
+| Parts for 2 boards | $39.36 | $39.36 |
+| Shipping by UPS, duties paid | $25.68 | $25.68 |
+| **Total** | **about $185** | **about $213 to $230** |
+
+- A hand-soldering charge of $3.58 may be added for the USB connector's shell.
+  The range for Standard is a $16.42 fixture fee that may or may not apply.
+- Standard also grows the board to 71 x 71.5 mm with break-off rails.
+- JLC04161H-7628 has the same layers above the ground plane as the drawn stack:
+  35 um copper, 0.2104 mm of 7628 prepreg, 15.2 um inner copper. Only the core
+  changes, 1.065 mm for 0.6 mm. In1 is solid ground under all the RF copper, so
+  the antennas and lines should behave the same. The board file still says 1.2 mm.
+
 ## Sunstone: what its site shows
 
 ASC Sunstone, Oregon, USA. Read from sunstone.com and its OneQuote form on

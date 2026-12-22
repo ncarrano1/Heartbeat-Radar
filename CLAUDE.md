@@ -34,7 +34,9 @@ work done.
   that he is not ordering yet. JLCPCB stocks the
   radar chip under a second number, C534254 (51 on 2026-12-22, $1.31), found
   after a pre-order under C2151599 was cancelled. The JLCPCB parts file uses
-  C534254. When he orders, he places the board and assembly order** (about $208 for 5 boards, 2 assembled), with
+  C534254. When he orders, he places the board and assembly order** (quoted 2026-12-22 for 5 boards, 2 assembled: about
+  $185 at 1.6 mm with Economic assembly, or $213 to $230 at 1.2 mm, which
+  JLCPCB assembles only as Standard; thickness not decided), with
   the settings in `docs/fab_inquiry.md`, and rechecks stock first. Rev 0.1 is in git
   history, last at commit 58dc7c7.
 - No hardware exists and no Infineon evaluation kit will be bought.
