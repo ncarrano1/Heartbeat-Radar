@@ -467,14 +467,16 @@ footprint error was found**, and the board matches the schematic on every one of
 these pins. U1 is TECH PUBLIC's copy of the ST part; its pinout is the same as ST's.
 J2 was compared with the pinout Nick gave, not tried with the cable.
 
-**One open issue: the order the supplies come up.** ST's datasheet (DS11451,
-section 3.9) says VDDA must stay below VDD + 0.3 V while VDD is below 1 V. Here VDDA
+**One issue, fixed the same day: the order the supplies come up.** ST's datasheet (DS11451,
+section 3.9) says VDDA must stay below VDD + 0.3 V while VDD is below 1 V. VDDA
 comes from `+3V3_A` and VDD from `+3V3_D`, which has about twice the capacitance and
-so probably rises more slowly. A simple model puts VDDA 0 to 1.9 V ahead for some
+so probably rises more slowly. With all three
+regulators started together, a simple model put VDDA 0 to 1.9 V ahead for some
 tens of microseconds, depending on the two regulators. It is an estimate: TI does not
-give the start-up current closely enough to say more. Damage is unlikely, but it is
-outside ST's rule. Proposed fix, not made: take U3's enable pin (3) from `+3V3_D`
-instead of `+5V`, so the analog rail starts after the digital one.
+give the start-up current closely enough to say more. Damage was unlikely, but it was
+outside ST's rule. U3's enable pin (3) now comes from `+3V3_D` instead of `+5V`, so the
+analog rail starts after the digital one. TI guarantees the enable threshold only as
+between 0.4 and 1.2 V, so check the order with an oscilloscope on TP3 and TP4.
 
 Two points for the firmware and bring-up:
 

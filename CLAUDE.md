@@ -243,7 +243,9 @@ or analog offset removal.
 
 ### Power
 
-USB 5 V, R26 (1 ohm), then three LP5907-3.3 with EN tied to IN:
+USB 5 V, R26 (1 ohm), then three LP5907-3.3. U2 and U4 have EN tied to IN. U3 (analog)
+is enabled by `+3V3_D`, because the STM32's VDDA must not lead its VDD by more than
+0.3 V while VDD is below 1 V. Do not tie U3's EN back to `+5V`.
 
 | Rail | Feeds | Capacitance on the rail |
 |---|---|---|
@@ -370,10 +372,8 @@ RF section:
 ## Open before ordering
 
 - Nick's review of the schematic and the board in KiCad.
-- **Supply order (found 2026-12-22, not fixed):** the STM32's VDDA can lead VDD by
-  more than the 0.3 V ST allows while VDD is below 1 V. Proposed fix: U3 pin 3 (EN)
-  from `+3V3_D` instead of `+5V`. The same recheck found no pin or footprint error in
-  any chip. Details in `docs/fab_inquiry.md`, "Chip recheck".
+- Supply order: fixed 2026-12-22 (U3 enabled by `+3V3_D`, see "Power"). Check it on
+  TP3 and TP4 at bring-up.
 - A fab that can build it within budget. `docs/fab_inquiry.md` holds the
   stack, the rules, the questions, what three fabs' sites showed and PCBWay's
   quote; `hardware/fab/` holds the files. **PCBWay reviewed the hybrid board

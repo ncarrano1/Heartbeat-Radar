@@ -410,7 +410,9 @@ b.stub_via("R26.2", 0.0, 1.0, 0.4); b.stub_via("C2.2", 0.95, 0.0, P)
 for u, cin, cout in (("U3", "C5", "C6"), ("U2", "C3", "C4"), ("U4", "C7", "C8")):
     x1, y1 = b.pad(f"{u}.1"); x3, y3 = b.pad(f"{u}.3"); xc, yc = b.pad(f"{cin}.1")
     if u == "U3":                                                        # C5 has its 5 V pad at the bottom
-        b.track("U3.3", ["U3.3", (xc + 0.4, y3), "C5.1"], P)
+        # EN comes from +3V3_D, so the analog rail starts after the digital one (STM32 supply order)
+        b.track("U3.3", ["U3.3", (11.5, y3)], 0.25); b.via("U3.3", (11.5, y3))
+        b.track("U3.3", [(11.5, y3), (13.15, y3 - 1.65), (13.15, 46.1), (13.8, 45.45)], 0.2, "B"); b.via("U3.3", (13.8, 45.45))
         b.track("U3.1", ["U3.1", (x1 - 0.96, y1), (x1 - 0.96, yc), "C5.1"], 0.25)
     else:
         b.track(f"{u}.1", [f"{u}.1", (xc + 0.4, y1), f"{cin}.1"], P)     # IN to its capacitor

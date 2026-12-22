@@ -7,8 +7,10 @@ the connections listed at the bottom of this file.
 
 Positions are in grid units of 2.54 mm. Design values and where they come from:
   LP5907 datasheet SNVS798Q: SOT-23-5 pins 1 IN, 2 GND, 3 EN, 4 N/C, 5 OUT.
-    IN 2.2 to 5.5 V (absolute maximum 6 V). EN may be tied to IN.
+    IN 2.2 to 5.5 V (absolute maximum 6 V). EN may be tied to IN. EN is high above 1.2 V.
     Capacitors: 0.7 uF minimum effective on IN and OUT, 10 uF maximum on OUT.
+  STM32L432 datasheet DS11451, section 3.9: VDDA must stay below VDD + 0.3 V while VDD is
+    below 1 V. VDDA comes from +3V3_A, so U3 is enabled by +3V3_D and starts after it.
   USB 2.0: at most 10 uF may appear on VBUS at plug-in.
   USB Type-C: a device puts 5.1 kohm from CC1 and from CC2 to ground.
   R26, 1 ohm in series with VBUS: damps the cable inductance against the input
@@ -100,7 +102,7 @@ s.text("At most 10 uF may sit on VBUS at plug-in (USB 2.0 inrush limit).\n"
 
 
 # ---- three identical regulators ----------------------------------------------
-def regulator(cx, cy, ref, c_in, c_out, rail, tp, title, load):
+def regulator(cx, cy, ref, c_in, c_out, rail, tp, title, load, enable=None):
     r = cy - 1                                     # row of the IN and OUT pins
     s.text(title, (cx - 12, r - 5), 2.0, bold=True)
     s.text(load, (cx - 12, r - 4))
@@ -110,7 +112,11 @@ def regulator(cx, cy, ref, c_in, c_out, rail, tp, title, load):
     s.power("+5V", (cx - 11, r))
     s.wire((cx - 11, r), U["1"])
     cap(c_in, "2.2uF", (cx - 8, r))
-    s.wire(U["3"], (cx - 5, cy), (cx - 5, r))      # EN tied to IN: rail is always on
+    if enable:                                     # EN from another rail: this one starts after it
+        s.wire(U["3"], (cx - 4, cy), (cx - 4, cy + 6), (cx - 6, cy + 6))
+        s.power(enable, (cx - 6, cy + 6), lib="heartbeat_radar")
+    else:
+        s.wire(U["3"], (cx - 5, cy), (cx - 5, r))  # EN tied to IN: rail is always on
     s.power("GND", U["2"])
     s.wire(U["5"], (cx + 14, r))
     cap(c_out, "2.2uF", (cx + 7, r))
@@ -121,24 +127,25 @@ def regulator(cx, cy, ref, c_in, c_out, rail, tp, title, load):
 regulator(86, 16, "U2", "C3", "C4", "+3V3_RF", "TP2", "Radar rail",
           "Transceiver VCC, VCC_PTAT, switched VCC_DIV. 46 mA typical, 83 mA with the divider on.")
 regulator(86, 33, "U3", "C5", "C6", "+3V3_A", "TP3", "Analog rail",
-          "ADC analog supply, OPA2388, reference divider. About 5 mA.")
+          "ADC analog supply, OPA2388, reference divider. About 5 mA. Starts after +3V3_D.", enable="+3V3_D")
 regulator(86, 50, "U4", "C7", "C8", "+3V3_D", "TP4", "Digital rail",
           "Microcontroller and ADC digital supply. 15 to 30 mA.")
 s.text("LP5907-3.3 (datasheet SNVS798Q): input 2.2 to 5.5 V, absolute maximum 6 V.\n"
        "IN and OUT each need 0.7 uF minimum after tolerance, temperature and DC bias,\n"
        "so use 2.2 uF X7R rated 10 V or more.\n"
        "OUT may carry 10 uF at most, counting every decoupling capacitor on the rail.\n"
-       "EN is tied to IN, so all three rails come up when USB is plugged in.", (8, 55))
+       "U2 and U4 have EN tied to IN, so they start when USB is plugged in. U3 is enabled by\n"
+       "+3V3_D, because the STM32's VDDA (from +3V3_A) must not come up before its VDD.", (8, 55))
 
 s.write(force="--force" in sys.argv)
 
 # ---- what the sheet is supposed to connect -----------------------------------
 EXPECTED = {
     "VBUS": "J1.A4 J1.A9 J1.B4 J1.B9 C1.1 U1.5 R26.1",
-    "+5V": "R26.2 C2.1 TP1.1 U2.1 U2.3 C3.1 U3.1 U3.3 C5.1 U4.1 U4.3 C7.1",
+    "+5V": "R26.2 C2.1 TP1.1 U2.1 U2.3 C3.1 U3.1 C5.1 U4.1 U4.3 C7.1",
     "+3V3_RF": "U2.5 C4.1 TP2.1",
     "+3V3_A": "U3.5 C6.1 TP3.1",
-    "+3V3_D": "U4.5 C8.1 TP4.1",
+    "+3V3_D": "U4.5 C8.1 TP4.1 U3.3",
     "GND": "J1.A1 J1.A12 J1.B1 J1.B12 J1.SH TP5.1 R1.2 R2.2 U1.2 C1.2 C2.2 "
            "U2.2 C3.2 C4.2 U3.2 C5.2 C6.2 U4.2 C7.2 C8.2",
     "/Power/USB_D_N": "J1.A7 J1.B7 U1.1 U1.6",  # the name changes once the root sheet wires the pin
