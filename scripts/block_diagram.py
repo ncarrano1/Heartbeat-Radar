@@ -183,7 +183,7 @@ ax.plot([2, 202], [23.3, 23.3], lw=0.8, color="#D0D7DE", zorder=1)
 label(2, 20.3, "POWER", ha="left", fs=8, color=INK, fontweight="bold")
 label(2, 17.3, "about 110 mA total", ha="left", fs=7)
 box(22, 6, 18, 9, "USB 5 V", "from USB-C", "pwr")
-box(46, 6, 22, 9, "Ferrite bead", "+ bulk capacitor", "pwr")
+box(46, 6, 22, 9, "1 ohm resistor", "+ bulk capacitor", "pwr")
 regs = ((78, "R", "radar rail", "transceiver, PTAT, divider switch"),
         (120, "A", "analog rail", "ADC analog, buffers, reference"),
         (162, "D", "digital rail", "STM32, ADC digital"))

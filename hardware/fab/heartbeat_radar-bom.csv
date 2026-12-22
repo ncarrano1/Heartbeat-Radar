@@ -7,20 +7,20 @@ Item,Qty,Reference,Value,Package,Manufacturer,Part number,Specification,Fit
 6,1,C22,220nF,C_0603_1608Metric,,,"Ceramic, X7R, 16 V or higher, 10 %",Fit
 7,1,C24,4.7uF,C_0603_1608Metric,,,"Ceramic, X5R or X7R, 10 V or higher, 20 %",Fit
 8,2,"C30,C31",10pF,C_0603_1608Metric,,,"Ceramic, C0G (NP0), 50 V, 5 %",Fit
-9,1,FB1,220R@100MHz,L_0603_1608Metric,Murata,BLM18PG221SN1D,"Ferrite bead, 220 ohm at 100 MHz, 1 A or more. Suggested part",Fit
-10,1,J1,USB_C_Receptacle_USB2.0_16P,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,GCT,USB4105-GF-A,"USB-C receptacle, USB 2.0, 16 pin, top mount. Suggested part",Fit
-11,1,J2,SWD,PinHeader_2x05_P1.27mm_Vertical_SMD,Samtec,FTSH-105-01-L-DV,"Header, 2x5, 1.27 mm pitch, vertical, surface mount. Suggested part, footprint not yet confirmed",Fit
-12,1,Q1,BSS209PW,SOT-323_SC-70,Infineon,BSS209PW,"P-channel MOSFET, SOT-323. Orderable code believed to be BSS209PWH6327XTSA1",Fit
-13,2,"R1,R2",5.1k,R_0603_1608Metric,,,"Thick film, 1 %",Fit
-14,1,R3,16k,R_0402_1005Metric,,,"Thick film, 1 %",Fit
-15,3,"R4,R17,R25",0R,R_0603_1608Metric,,,0 ohm jumper,Fit
-16,2,"R5,R19",0R,R_0603_1608Metric,,,0 ohm jumper,Do not fit
-17,5,"R6,R7,R20,R21,R23",10k,R_0603_1608Metric,,,"Thick film, 1 %",Fit
-18,1,R8,100k,R_0603_1608Metric,,,"Thick film, 1 %",Fit
-19,8,"R9,R11,R12,R13,R14,R15,R16,R18",1k,R_0603_1608Metric,,,"Thick film, 1 %",Fit
-20,1,R10,100R,R_0603_1608Metric,,,"Thick film, 1 %",Fit
-21,1,R22,10R,R_0603_1608Metric,,,"Thick film, 1 %",Fit
-22,1,R24,33R,R_0603_1608Metric,,,"Thick film, 1 %",Fit
+9,1,J1,USB_C_Receptacle_USB2.0_16P,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,GCT,USB4105-GF-A-060,"USB-C receptacle, USB 2.0, 16 pin, top mount, 0.60 mm shell stakes. USB4105-GF-A also fits",Fit
+10,1,J2,SWD,PinHeader_2x05_P1.27mm_Vertical_SMD,Samtec,FTSH-105-01-L-DV,"Header, 2x5, 1.27 mm pitch, vertical, surface mount. Suggested part, footprint not yet confirmed",Fit
+11,1,Q1,BSS209PW,SOT-323_SC-70,Infineon,BSS209PW,"P-channel MOSFET, SOT-323. Orderable code believed to be BSS209PWH6327XTSA1",Fit
+12,2,"R1,R2",5.1k,R_0603_1608Metric,,,"Thick film, 1 %",Fit
+13,1,R3,16k,R_0402_1005Metric,,,"Thick film, 1 %",Fit
+14,3,"R4,R17,R25",0R,R_0603_1608Metric,,,0 ohm jumper,Fit
+15,2,"R5,R19",0R,R_0603_1608Metric,,,0 ohm jumper,Do not fit
+16,5,"R6,R7,R20,R21,R23",10k,R_0603_1608Metric,,,"Thick film, 1 %",Fit
+17,1,R8,100k,R_0603_1608Metric,,,"Thick film, 1 %",Fit
+18,8,"R9,R11,R12,R13,R14,R15,R16,R18",1k,R_0603_1608Metric,,,"Thick film, 1 %",Fit
+19,1,R10,100R,R_0603_1608Metric,,,"Thick film, 1 %",Fit
+20,1,R22,10R,R_0603_1608Metric,,,"Thick film, 1 %",Fit
+21,1,R24,33R,R_0603_1608Metric,,,"Thick film, 1 %",Fit
+22,1,R26,1R,R_0603_1608Metric,,,"Thick film, 1 %",Fit
 23,1,U1,USBLC6-2SC6,SOT-23-6,STMicroelectronics,USBLC6-2SC6,,Fit
 24,3,"U2,U3,U4",LP5907MFX-3.3,SOT-23-5,Texas Instruments,LP5907MFX-3.3/NOPB,,Fit
 25,1,U5,BGT24LTR11N16,Infineon_TSNP-16-9_2.4x2.4mm_P0.5mm_EP1.5x1.5mm,Infineon,BGT24LTR11N16,No substitute. Orderable code believed to be BGT24LTR11N16E6327XTSA1,Fit

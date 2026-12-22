@@ -147,7 +147,7 @@ module:
 | R5, R19 | 0 ohm links, not fitted | `R_0603_1608Metric_SharedPad`, project library | No courtyard: each sits with one pad on top of a pad of R4 or R17 |
 | J2 | SWD header, 2x5, 1.27 mm | Vertical surface-mount footprint | Footprint matches Amphenol 20021121-00010C4LF (C150517). No key. Not tried with Nick's cable |
 | Y1 | 32.768 kHz crystal | 3.2 x 1.5 mm | No part chosen. Load capacitors assume a 7 pF crystal |
-| FB1 | Ferrite bead, 220 ohm at 100 MHz | 0603 | No part chosen |
+| R26 | 1 ohm, in series with USB 5 V | 0603 | Damps the plug-in spike. Replaced ferrite bead FB1 on 2026-12-22. Do not swap it back for a bead |
 
 Stock: the BGT24LTR11N16 was out of stock at JLCPCB on 2026-12-11 (pre-order
 only) and in stock at DigiKey. The other ICs were in stock at JLCPCB in a
@@ -240,7 +240,7 @@ or analog offset removal.
 
 ### Power
 
-USB 5 V, FB1, then three LP5907-3.3 with EN tied to IN:
+USB 5 V, R26 (1 ohm), then three LP5907-3.3 with EN tied to IN:
 
 | Rail | Feeds | Capacitance on the rail |
 |---|---|---|
@@ -393,17 +393,14 @@ RF section:
   fees and parts worked out from its fee table and part pages, since its
   assembly price needs files uploaded and none were. The LCSC part numbers
   and the substitutions are in `docs/fab_inquiry.md`. The radar chip and the
-  USB-C connector are on pre-order there; C3025063 is an in-stock
-  replacement for the connector (checked 2026-12-22, full stock table in
+  USB-C connector are on pre-order there; On 2026-12-22 both
+  got in-stock numbers, C534254 and C3025063 (stock table in
   `docs/fab_inquiry.md`).
-- **USB plug-in spike (found 2026-12-22):** a simple model puts 6.4 to 6.7 V on
-  the LP5907 inputs, over their 6 V maximum. Proposed fix, not decided: a 1 ohm
-  0603 resistor in place of FB1.
 - (Done 2026-12-14: the FR-4 RF checks in `docs/fr4_rf_redesign.md`.)
 - Whether the vias in the transceiver's exposed pad should be plugged.
 - Whether to open the solder mask over the RF lines as well as the patches.
 - The SWD header footprint, against the cable.
-- Parts for Y1, FB1 and J1.
+- Parts for Y1 and J1 (J1 is C3025063, USB4105-GF-A-060, in the JLCPCB parts file).
 - Whether to keep the parts added beyond the original plan: U1, C1, C13, R10,
   R20, R21, R25 and the test points on the rails and on V_TUNE.
 - Fiducials and panel details, if the board is to be machine-assembled.
@@ -436,7 +433,7 @@ RF section:
   etching on its length by about 190 MHz. A first board may come out
   off-centre; the fix is to measure and adjust the length.
 - Two patches, 18 mm centre to centre, no structure between.
-- `hardware/fab/` holds rev 0.2 (regenerated 2026-12-14), including
+- `hardware/fab/` holds rev 0.2 (regenerated 2026-12-22), including
   `heartbeat_radar-jlcpcb-bom.csv` and `-jlcpcb-cpl.csv` in JLCPCB's formats with
   LCSC numbers. The rotations in the placement file are KiCad's, not corrected
   for JLCPCB's conventions: every IC's pin 1 has to be checked in JLCPCB's

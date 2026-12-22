@@ -103,7 +103,7 @@ PLACE = {
     # power, along the bottom edge
     "J1": (22.5, 53.6, 0), "U1": (22.5, 46.2, 90),
     "R1": (16.2, 46.4, "E"), "R2": (26.6, 45.2, "W"), "C1": (27.0, 47.9, "W"),
-    "FB1": (29.4, 47.5, "N"), "C2": (31.0, 49.4, "N"), "TP1": (32.9, 49.6, 0),
+    "R26": (29.4, 47.5, "N"), "C2": (31.0, 49.4, "N"), "TP1": (32.9, 49.6, 0),
     "U3": (11.5, 49.0, 0), "C5": (8.5, 48.8, "S"), "C6": (15.2, 48.05, "W"), "TP3": (15.4, 50.0, 0),
     "U2": (11.5, 53.8, 0), "C3": (8.5, 53.6, "N"), "C4": (15.2, 52.85, "W"), "TP2": (15.4, 54.9, 0),
     "U4": (34.6, 52.8, 0), "C7": (31.6, 52.7, "N"), "C8": (35.9, 49.45, "S"), "TP4": (38.4, 49.2, 0),
@@ -391,9 +391,9 @@ b.track("J1.B5", ["J1.B5", (24.25, 48.3)], T); b.via("J1.B5", (24.25, 48.3), **S
 b.track("J1.B5", [(24.25, 48.3), (24.25, 45.95), (25.0, 45.2)], T, "B")
 b.via("R2.1", (25.0, 45.2), **SMALL); b.track("R2.1", [(25.0, 45.2), "R2.1"], T)
 b.stub_via("R1.2", -0.95, 0.0, P); b.stub_via("R2.2", 0.95, 0.0, P)
-# VBUS: right-hand pins to C1 and the ferrite; left-hand pins and the ESD part by the bottom layer
+# VBUS: right-hand pins to C1 and R26; left-hand pins and the ESD part by the bottom layer
 b.track("J1.A9", ["J1.A9", (24.9, 48.75), (25.5, 48.75), (26.0, 48.25), "C1.1"], 0.4)
-b.track("C1.1", ["C1.1", (26.225, 46.65), (28.9, 46.65), "FB1.1"], 0.4)
+b.track("C1.1", ["C1.1", (26.225, 46.65), (28.9, 46.65), "R26.1"], 0.4)
 b.track("J1.A4", ["J1.A4", (20.1, 49.05)], 0.4); b.via("J1.A4", (20.1, 49.05), size=0.45, drill=0.2)
 b.via("J1.A9", (24.9, 49.05), size=0.45, drill=0.2)
 b.track("VBUS", [(20.1, 49.05), (20.1, 49.9), (24.9, 49.9), (24.9, 49.05)], 0.4, "B")              # left pins to right pins, under the connector
@@ -402,9 +402,9 @@ b.via("J1.A9", (25.5, 48.75))
 b.track("VBUS", [(22.5, 44.3), (25.5, 44.3), (25.95, 44.75), (25.95, 48.3), (25.5, 48.75)], 0.4, "B")
 b.stub_via("C1.2", 0.1, 0.85, P, **SMALL)
 b.track("J1.A1", ["J1.A1", (18.75, 50.3)], P); b.track("J1.B1", ["J1.B1", (26.25, 50.3)], P)   # ground pins to the shield pads
-# 5 V after the ferrite: bulk capacitor, test point, one via into the 5 V area on In2
-b.track("FB1.2", ["FB1.2", (30.5, 48.625), "C2.1", (32.0, 48.7), "TP1.1"], 0.4)
-b.stub_via("FB1.2", 0.0, 1.0, 0.4); b.stub_via("C2.2", 0.95, 0.0, P)
+# 5 V after R26: bulk capacitor, test point, one via into the 5 V area on In2
+b.track("R26.2", ["R26.2", (30.5, 48.625), "C2.1", (32.0, 48.7), "TP1.1"], 0.4)
+b.stub_via("R26.2", 0.0, 1.0, 0.4); b.stub_via("C2.2", 0.95, 0.0, P)
 
 # ==== regulators ===============================================================
 for u, cin, cout in (("U3", "C5", "C6"), ("U2", "C3", "C4"), ("U4", "C7", "C8")):

@@ -218,7 +218,7 @@ Steps 5 to 7 follow PCBWay's own description of its ordering flow. They need
 an account, so they were not walked through.
 
 Check in the bill of materials before uploading: four parts are suggestions
-nobody has confirmed (crystal, ferrite bead, USB-C connector, SWD header), and
+nobody has confirmed (crystal, USB-C connector, SWD header), and
 two orderable codes are from memory (the radar chip and the MOSFET).
 
 ## Turnkey assembly and cheaper routes
@@ -421,7 +421,7 @@ For 2 assembled boards. Read from JLCPCB's part pages, except where marked LCSC
 | U1 ESD | C2827654 | 208,052 | Yes |
 | J2 header | C150517 | 9,945 | Yes |
 | Y1 crystal | C19723462 | 3,070 | Yes |
-| FB1 bead | C113025 | 9,554 | Yes |
+| R26, 1 ohm (replaced the bead FB1) | C22936 | 313,187 | Yes |
 | 2.2 uF X7R | C337443 | 9,957 | Yes |
 | The other 16 resistor and capacitor lines | see the BOM | 11,030 or more each (LCSC) | Yes |
 
@@ -442,11 +442,16 @@ Checked against the makers' drawings:
   pin order, no locating posts. It has no shroud or key, so the cable can be
   plugged in backwards.
 
-Open finding: **USB plug-in spike.** The regulators' inputs have an absolute
-maximum of 6 V. A simple model of plugging into a live port (5.25 V, 0.3 to 2 m
-cable, FB1, about 7 uF of effective ceramic) peaks at 6.4 to 6.7 V. With 1 ohm in
-series it does not overshoot. FB1 replaced by a 1 ohm 0603 resistor would do it
-without a layout change, at about 0.13 V drop. Not decided.
+**USB plug-in spike, fixed.** The regulators' inputs have an absolute maximum of
+6 V. A simple model of plugging into a live port (5.25 V, 0.3 to 2 m cable, the
+ferrite bead FB1, about 7 uF of effective ceramic) peaked at 6.4 to 6.7 V. With
+1 ohm in series it does not overshoot. So FB1 became R26, 1 ohm 0603 (C22936,
+313,187 in stock, a basic part with no loading fee), at about 0.12 V drop. An
+estimate, not a measurement.
+
+**The parts file for JLCPCB now uses C534254 (U5), C3025063 (J1) and C22936
+(R26),** and every line was in stock on 2026-12-22. The price estimate above was
+made before these swaps.
 
 Where pin 1 (or the opening) must be in JLCPCB's placement preview, with the USB
 connector at the bottom: U1 bottom left; U2, U3, U4 top left; U5 top left; U6

@@ -533,7 +533,7 @@ switch and is on only during a frequency check.
 | 3.3 V analog | ADC analog supply, buffers, reference divider, microcontroller analog supply | about 7 mA |
 | 3.3 V digital | Microcontroller, ADC digital supply | 15 to 30 mA |
 
-Each rail has its own LP5907-3.3, fed from USB 5 V through a ferrite bead and
+Each rail has its own LP5907-3.3, fed from USB 5 V through a 1 ohm resistor and
 bulk capacitor. Total draw is about 110 mA. The regulator's +/-2 % tolerance
 keeps the radar rail inside the chip's 3.2 to 3.4 V supply range.
 
@@ -630,7 +630,9 @@ signals cross between sheets.
 ### Power sheet
 
 USB-C input with its two 5.1 kohm configuration resistors, ESD protection, a
-ferrite bead, and the three regulators.
+1 ohm series resistor, and the three regulators. The resistor damps the voltage
+spike when USB is plugged into a live port: a simple model put 6.4 to 6.7 V on
+the regulators without it, and they stand 6 V at most.
 
 ![Power sheet](docs/images/22_schematic_power.png)
 
@@ -676,7 +678,7 @@ with positions derived separately from the datasheet's package drawing.
 - KiCad's electrical rules check reports no errors and no warnings.
 
 The schematic has not yet been reviewed by eye in the KiCad editor. The
-crystal, the ferrite bead, the USB connector and the SWD header have suggested
+crystal, the USB connector and the SWD header have suggested
 parts in the bill of materials, none of them confirmed. Open points are listed
 in `CLAUDE.md`.
 

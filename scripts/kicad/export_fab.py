@@ -57,9 +57,8 @@ SPEC = {   # (value, package) -> (manufacturer, part number, specification or no
     ("220nF", "C_0603_1608Metric"): ("", "", "Ceramic, X7R, 16 V or higher, 10 %"),
     ("4.7uF", "C_0603_1608Metric"): ("", "", "Ceramic, X5R or X7R, 10 V or higher, 20 %"),
     ("10pF", "C_0603_1608Metric"): ("", "", "Ceramic, C0G (NP0), 50 V, 5 %"),
-    ("220R@100MHz", "L_0603_1608Metric"): ("Murata", "BLM18PG221SN1D", "Ferrite bead, 220 ohm at 100 MHz, 1 A or more. Suggested part"),
     ("USB_C_Receptacle_USB2.0_16P", "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"):
-        ("GCT", "USB4105-GF-A", "USB-C receptacle, USB 2.0, 16 pin, top mount. Suggested part"),
+        ("GCT", "USB4105-GF-A-060", "USB-C receptacle, USB 2.0, 16 pin, top mount, 0.60 mm shell stakes. USB4105-GF-A also fits"),
     ("SWD", "PinHeader_2x05_P1.27mm_Vertical_SMD"):
         ("Samtec", "FTSH-105-01-L-DV", "Header, 2x5, 1.27 mm pitch, vertical, surface mount. Suggested part, footprint not yet confirmed"),
     ("BSS209PW", "SOT-323_SC-70"): ("Infineon", "BSS209PW", "P-channel MOSFET, SOT-323. Orderable code believed to be BSS209PWH6327XTSA1"),
@@ -114,15 +113,14 @@ LCSC = {   # (value, package) -> LCSC part number
     ("220nF", "C_0603_1608Metric"): "C21120",       # Samsung, 25 V X7R, basic
     ("4.7uF", "C_0603_1608Metric"): "C19666",       # Samsung, 16 V X5R, basic
     ("10pF", "C_0603_1608Metric"): "C1634",         # Samsung, 50 V C0G, basic
-    ("220R@100MHz", "L_0603_1608Metric"): "C113025",   # Murata BLM18EG221TN1D
-    ("USB_C_Receptacle_USB2.0_16P", "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"): "C3020560",
+    ("USB_C_Receptacle_USB2.0_16P", "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"): "C3025063",   # USB4105-GF-A-060; C3020560 (0.95 mm stakes) also fits
     ("SWD", "PinHeader_2x05_P1.27mm_Vertical_SMD"): "C150517",   # Amphenol 20021121-00010C4LF
     ("BSS209PW", "SOT-323_SC-70"): "C151491",
     ("5.1k", "R_0603_1608Metric"): "C23186", ("16k", "R_0402_1005Metric"): "C25759",
     ("0R", "R_0603_1608Metric"): "C21189", ("10k", "R_0603_1608Metric"): "C25804",
     ("100k", "R_0603_1608Metric"): "C25803", ("1k", "R_0603_1608Metric"): "C21190",
     ("100R", "R_0603_1608Metric"): "C22775", ("10R", "R_0603_1608Metric"): "C22859",
-    ("33R", "R_0603_1608Metric"): "C23140",
+    ("33R", "R_0603_1608Metric"): "C23140", ("1R", "R_0603_1608Metric"): "C22936",
     ("USBLC6-2SC6", "SOT-23-6"): "C2827654",        # TECH PUBLIC's version of the ST part
     ("LP5907MFX-3.3", "SOT-23-5"): "C80670",
     ("BGT24LTR11N16", "Infineon_TSNP-16-9_2.4x2.4mm_P0.5mm_EP1.5x1.5mm"): "C534254",   # same chip as C2151599, which is not stocked

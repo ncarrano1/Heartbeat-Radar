@@ -1,4 +1,4 @@
-"""First draft of the power sheet: USB-C input, ferrite bead, three LP5907-3.3.
+"""First draft of the power sheet: USB-C input, 1 ohm series resistor, three LP5907-3.3.
 
 Run from the repository root:  python scripts/kicad/power_sheet.py [--force]
 Without --force an existing sheet is left alone and only checked.
@@ -11,6 +11,10 @@ Positions are in grid units of 2.54 mm. Design values and where they come from:
     Capacitors: 0.7 uF minimum effective on IN and OUT, 10 uF maximum on OUT.
   USB 2.0: at most 10 uF may appear on VBUS at plug-in.
   USB Type-C: a device puts 5.1 kohm from CC1 and from CC2 to ground.
+  R26, 1 ohm in series with VBUS: damps the cable inductance against the input
+    capacitors when the plug goes into a live port. A simple model gave 6.4 to
+    6.7 V at the regulators with a ferrite bead here, and no overshoot with 1 ohm.
+    About 0.12 V is lost at 118 mA, the three rails' highest total.
 """
 import sys
 from sch_writer import Sheet, check_nets
@@ -40,7 +44,7 @@ J = s.sym("Connector:USB_C_Receptacle_USB2.0_16P", "J1", "USB_C_Receptacle_USB2.
           footprint="Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal")
 
 # VBUS leaves upward so the CC resistors have room beside the connector.
-s.wire(J["A4"], (22, 26), (22, 22), (45, 22))
+s.wire(J["A4"], (22, 26), (22, 22), (44, 22))
 s.power("VBUS", (26, 22))
 s.power("PWR_FLAG", (29, 22))
 cap("C1", "100nF", (33, 22))
@@ -83,16 +87,16 @@ s.power("GND", (15, 43))
 s.power("PWR_FLAG", (22, 42))
 testpoint("TP5", (27, 42))
 
-# ---- ferrite bead and the 5 V node -------------------------------------------
-s.sym("Device:FerriteBead_Small", "FB1", "220R@100MHz", (46, 22), rot=90,
-      footprint="Inductor_SMD:L_0603_1608Metric", ref_at=(0, -3.2), val_at=(0, 3.2))
+# ---- series resistor and the 5 V node -----------------------------------------
+s.sym("Device:R_US", "R26", "1R", (45.5, 22), rot=90, footprint=R0603, **ABOVE_BELOW)
 s.wire((47, 22), (59, 22))
 cap("C2", "2.2uF", (50, 22))
 s.power("PWR_FLAG", (53, 22))
 s.power("+5V", (56, 22))
 testpoint("TP1", (59, 22))
 s.text("At most 10 uF may sit on VBUS at plug-in (USB 2.0 inrush limit).\n"
-       "Here: C1 + C2 + C3 + C5 + C7 = 8.9 uF nominal.", (31, 11))
+       "Here: C1 + C2 + C3 + C5 + C7 = 8.9 uF nominal.\n"
+       "R26 damps the plug-in spike: the regulators stand 6 V at most.", (31, 11))
 
 
 # ---- three identical regulators ----------------------------------------------
@@ -130,8 +134,8 @@ s.write(force="--force" in sys.argv)
 
 # ---- what the sheet is supposed to connect -----------------------------------
 EXPECTED = {
-    "VBUS": "J1.A4 J1.A9 J1.B4 J1.B9 C1.1 U1.5 FB1.1",
-    "+5V": "FB1.2 C2.1 TP1.1 U2.1 U2.3 C3.1 U3.1 U3.3 C5.1 U4.1 U4.3 C7.1",
+    "VBUS": "J1.A4 J1.A9 J1.B4 J1.B9 C1.1 U1.5 R26.1",
+    "+5V": "R26.2 C2.1 TP1.1 U2.1 U2.3 C3.1 U3.1 U3.3 C5.1 U4.1 U4.3 C7.1",
     "+3V3_RF": "U2.5 C4.1 TP2.1",
     "+3V3_A": "U3.5 C6.1 TP3.1",
     "+3V3_D": "U4.5 C8.1 TP4.1",
