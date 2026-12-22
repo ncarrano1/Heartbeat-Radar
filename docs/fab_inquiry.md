@@ -409,7 +409,8 @@ For 2 assembled boards. Read from JLCPCB's part pages, except where marked LCSC
 
 | Ref | LCSC number | Stock | Enough? |
 |---|---|---|---|
-| U5 radar chip | C2151599 | **0, pre-order only** | **No.** The last pre-order was cancelled |
+| U5 radar chip | C2151599 | 0, pre-order only | No. The last pre-order was cancelled |
+| U5, the same chip under a second number | **C534254** | **51, of which 46 can be ordered, $1.31** | **Yes** |
 | J1 USB-C | C3020560 | **5, pre-order with a minimum of 8** | **No.** C3025063 replaces it |
 | J1 alternative, USB4105-GF-A-060 | C3025063 | 2,885 | Yes |
 | U8 STM32 | C1337280 | 83, of which 42 can be ordered | Yes, thin |
@@ -423,6 +424,15 @@ For 2 assembled boards. Read from JLCPCB's part pages, except where marked LCSC
 | FB1 bead | C113025 | 9,554 | Yes |
 | 2.2 uF X7R | C337443 | 9,957 | Yes |
 | The other 16 resistor and capacitor lines | see the BOM | 11,030 or more each (LCSC) | Yes |
+
+C534254 is listed as Infineon "BGT 24LTR11N16 E6327", the same part number without
+Infineon's packing suffix (XTSA1). Package, supply, frequency and output power on
+the listing match the datasheet, and it is open to Economic assembly. Its price is
+far below the other listing's $6, which has not been explained: look for the marking
+LTR11 on the first board. The parts file for JLCPCB now uses this number.
+
+Other 24 GHz chips JLCPCB had in stock (ADF5901, ADF5902, BGT24ATR11) do not fit:
+different packages and pinouts, and the two ADI parts are transmitters only.
 
 Checked against the makers' drawings:
 

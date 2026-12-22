@@ -125,7 +125,7 @@ LCSC = {   # (value, package) -> LCSC part number
     ("33R", "R_0603_1608Metric"): "C23140",
     ("USBLC6-2SC6", "SOT-23-6"): "C2827654",        # TECH PUBLIC's version of the ST part
     ("LP5907MFX-3.3", "SOT-23-5"): "C80670",
-    ("BGT24LTR11N16", "Infineon_TSNP-16-9_2.4x2.4mm_P0.5mm_EP1.5x1.5mm"): "C2151599",
+    ("BGT24LTR11N16", "Infineon_TSNP-16-9_2.4x2.4mm_P0.5mm_EP1.5x1.5mm"): "C534254",   # same chip as C2151599, which is not stocked
     ("OPA2388IDR", "SOIC-8_3.9x4.9mm_P1.27mm"): "C1517414",
     ("ADS131M02IPW", "TSSOP-20_4.4x6.5mm_P0.65mm"): "C2922448",
     ("STM32L432KCU6", "QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm"): "C1337280",
