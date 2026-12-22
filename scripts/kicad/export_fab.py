@@ -144,6 +144,11 @@ with jbom.open("w", newline="") as f:
             no_lcsc.append(r["Reference"])
         fitted.update(r["Reference"].split(","))
         w.writerow([r["Value"], r["Reference"], package, num])
+# JLCPCB's own part drawings start from a different angle than KiCad's for these packages, and its
+# USB connector has a different origin. Found by comparing pin 1 in JLCPCB's placement preview with
+# the board, 2026-12-22, for the LCSC parts above. Degrees are added, millimetres are moved up.
+JLC_TURN = {"U1": 270, "U2": 180, "U3": 180, "U4": 180, "U5": 180, "U6": 270, "U7": 270, "Q1": 180, "J2": 90}
+JLC_UP = {"J1": 1.5}
 jcpl = OUT / f"{PROJECT}-jlcpcb-cpl.csv"
 placed = set()
 with jcpl.open("w", newline="") as f:
@@ -151,8 +156,9 @@ with jcpl.open("w", newline="") as f:
     w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
     for row in csv.DictReader(io.StringIO(pos.read_text())):
         placed.add(row["Ref"])
-        w.writerow([row["Ref"], f"{float(row['PosX']):.4f}mm", f"{float(row['PosY']):.4f}mm",
-                    "Top" if row["Side"] == "top" else "Bottom", f"{float(row['Rot']):g}"])
+        turn = (float(row["Rot"]) + JLC_TURN.get(row["Ref"], 0)) % 360
+        w.writerow([row["Ref"], f"{float(row['PosX']):.4f}mm", f"{float(row['PosY']) + JLC_UP.get(row['Ref'], 0):.4f}mm",
+                    "Top" if row["Side"] == "top" else "Bottom", f"{turn:g}"])
 print(f"JLCPCB files: {len(fitted)} parts in the bill of materials, {len(placed)} in the placement file"
       + (f"; NO LCSC NUMBER for {no_lcsc}" if no_lcsc else "")
       + (f"; MISMATCH between them: {sorted(fitted ^ placed)}" if fitted != placed else ""))

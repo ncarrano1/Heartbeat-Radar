@@ -781,12 +781,9 @@ are in git history). For JLCPCB's assembly service it includes
 `heartbeat_radar-jlcpcb-bom.csv`, with an LCSC part number on every line, and
 `heartbeat_radar-jlcpcb-cpl.csv`, the placement file.
 
-An all-FR-4 version at JLCPCB is estimated at **about $208 for five bare
-boards with two assembled**, turnkey, parts and shipping included. That is
-JLCPCB's quote page for the boards, plus its published fee table and part
-prices for the assembly; no files were uploaded. It needs the RF copper
-redesigned for FR-4 first: patches, 50 ohm lines, matching structures and
-stubs.
+JLCPCB quotes the FR-4 board (rev 0.2) at **$156.31 for five bare boards with two
+assembled**, parts included (2026-12-22, 1.6 mm thick). Delivered to the US, with
+duty, tax and shipping, that comes to about $260 to $270.
 
 The main manufacturing risk at any fab is etching tolerance: PCBWay's standard
 tolerance on wide copper is about +/-0.064 mm, which on the 3.17 mm patch is
@@ -860,7 +857,8 @@ Ordering is on hold (2026-12-15).
 2. Done: the checks on the FR-4 RF copper in
    [docs/fr4_rf_redesign.md](docs/fr4_rf_redesign.md), a circuit check in ADS,
    then Momentum on the patch, the matching structures and the final copper.
-3. Order rev 0.2 from JLCPCB: about $208 for five boards with two assembled
+3. Order rev 0.2 from JLCPCB: about $260 to $270 delivered, for five boards with
+   two assembled
    ([docs/fab_inquiry.md](docs/fab_inquiry.md)).
 4. Write a Python simulator of the I and Q signals, so the heart-rate
    algorithm can be developed before hardware exists.

@@ -34,9 +34,10 @@ work done.
   that he is not ordering yet. JLCPCB stocks the
   radar chip under a second number, C534254 (51 on 2026-12-22, $1.31), found
   after a pre-order under C2151599 was cancelled. The JLCPCB parts file uses
-  C534254. When he orders, he places the board and assembly order** (quoted 2026-12-22 for 5 boards, 2 assembled: about
-  $185 at 1.6 mm with Economic assembly, or $213 to $230 at 1.2 mm, which
-  JLCPCB assembles only as Standard; thickness not decided), with
+  C534254. When he orders, he places the board and assembly order** (JLCPCB's quote of 2026-12-22 for 5 boards, 2 assembled,
+  1.6 mm, Economic assembly: $156.31, about $260 to $270 delivered with US duty,
+  tax and shipping. At 1.2 mm JLCPCB assembles only as Standard, estimated at
+  $310 to $340 delivered. Thickness not decided), with
   the settings in `docs/fab_inquiry.md`, and rechecks stock first. Rev 0.1 is in git
   history, last at commit 58dc7c7.
 - No hardware exists and no Infineon evaluation kit will be bought.
@@ -390,7 +391,7 @@ RF section:
   coarser than the board's. An all-FR-4 board would mean redesigning the
   antennas and matching structures. **An all-FR-4 version at JLCPCB was
   estimated on 2026-12-14 at about $208 for 5 bare boards with 2 assembled,
-  turnkey, shipped:** boards $62.89 from JLCPCB's quote page (stack
+  turnkey, shipped, before duty and tax (replaced by the 2026-12-22 quote):** boards $62.89 from JLCPCB's quote page (stack
   JLC04121H-7628, 0.2104 mm of 7628 prepreg under the top layer), assembly
   fees and parts worked out from its fee table and part pages, since its
   assembly price needs files uploaded and none were. The LCSC part numbers
@@ -437,9 +438,10 @@ RF section:
 - Two patches, 18 mm centre to centre, no structure between.
 - `hardware/fab/` holds rev 0.2 (regenerated 2026-12-22), including
   `heartbeat_radar-jlcpcb-bom.csv` and `-jlcpcb-cpl.csv` in JLCPCB's formats with
-  LCSC numbers. The rotations in the placement file are KiCad's, not corrected
-  for JLCPCB's conventions: every IC's pin 1 has to be checked in JLCPCB's
-  placement preview. Rev 0.1's files are in git history.
+  LCSC numbers. `export_fab.py` corrects the placement file for JLCPCB's part
+  drawings (nine rotations, and J1 moved 1.5 mm), checked in JLCPCB's preview on
+  2026-12-22. The corrections belong to those LCSC numbers: check the preview again
+  if a part is swapped. J1 has to be ticked by hand on JLCPCB's parts page. Rev 0.1's files are in git history.
 
 ## Unknowns
 

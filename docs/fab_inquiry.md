@@ -237,7 +237,7 @@ bill of materials are in `hardware/fab/`.
 
 | Route | Design change | What is known about cost |
 |---|---|---|
-| All FR-4, four layers, at a low-cost turnkey fab such as JLCPCB | The antennas, the 50 ohm lines and the matching structures are redesigned for FR-4. Infineon's reference no longer applies | Estimated at JLCPCB: about $208 for 5 bare boards with 2 assembled, parts and shipping included. See below |
+| All FR-4, four layers, at a low-cost turnkey fab such as JLCPCB | The antennas, the 50 ohm lines and the matching structures are redesigned for FR-4. Infineon's reference no longer applies | Quoted by JLCPCB on 2026-12-22: $156.31 for 5 bare boards with 2 assembled, about $260 to $270 delivered with duty and tax. See below |
 | Two-layer RO4350B at JLCPCB | The whole board is redrawn on two layers; thinnest core is 0.51 mm, so the RF copper is redesigned too | Boards from $47. Whether JLCPCB assembles Rogers boards was not established |
 | Hybrid as drawn, turnkey at PCBWay | None | Reviewed: $1,306.42 for one bare board, plus $29 assembly labour. Parts extra. Too expensive |
 
@@ -260,10 +260,11 @@ yet: the placement and routing stay, the RF copper changes. No files were
 uploaded. The bare-board price is from JLCPCB's quote page. JLCPCB shows an
 assembly price only after files are uploaded, so the assembly is worked out
 from its published fee table (updated 2026-10-22) and the price of each part
-on its parts pages. It is an estimate, not a quote.
+on its parts pages. It is an estimate, not a quote. **Replaced by the quote of 2026-12-22 below; this
+total left out US duty and sales tax.**
 
 **Total: about $208** for 5 bare boards with 2 of them assembled, turnkey,
-shipped to the US with duties paid. JLCPCB's minimums are 5 bare boards and 2
+shipped to the US, before duty and sales tax. JLCPCB's minimums are 5 bare boards and 2
 assembled. For comparison, PCBWay's reviewed price for one hybrid bare board
 alone was $1,306.42.
 
@@ -272,7 +273,7 @@ alone was $1,306.42.
 | 5 bare boards | $62.89 |
 | Assembly fees, 2 boards | $60.60 |
 | Parts for 2 boards | $59.22 |
-| Shipping by UPS, duties paid | $24.82 |
+| Shipping by UPS | $24.82 |
 | **Total** | **$207.53** |
 
 **The bare boards.** Four layers, 57.5 x 45 mm, 1.2 mm nominal, ENIG, green,
@@ -460,31 +461,45 @@ towards the bottom edge.
 
 ### Quote (2026-12-22)
 
-For 5 boards with 2 assembled. The rev 0.2 zip was uploaded to JLCPCB's quote
-page, without signing in; nothing was ordered or saved to a cart. JLCPCB read it
-as four layers, 45 x 57.5 mm. **The board and shipping prices are JLCPCB's own.
-The assembly and parts figures are worked out** from its fee table and that day's
-part prices, because its assembly step needs a signed-in account.
+**JLCPCB's price is $156.31 for 5 boards with 2 assembled, before shipping, duty
+and tax. Delivered to the US it comes to about $260 to $270.** This is JLCPCB's
+own quote, read in its desktop app after the board files, the parts list and the
+placement file were uploaded. Nothing was ordered or put in the cart. All 28 part
+lines matched and were in stock.
 
-**Economic assembly is not offered at 1.2 mm,** which the 2026-12-14 estimate
-wrongly assumed. The form offers it at 1.6 mm with stack JLC04161H-7628, ENIG and
-0.2 mm vias.
-
-| | 1.6 mm, Economic | 1.2 mm as drawn, Standard |
+| 1.6 mm, Economic assembly | Price | Source |
 |---|---|---|
-| 5 bare boards | $62.89 | $63.73 |
-| Assembly fees | $57.53 | about $85 to $101 |
-| Parts for 2 boards | $39.36 | $39.36 |
-| Shipping by UPS, duties paid | $25.68 | $25.68 |
-| **Total** | **about $185** | **about $213 to $230** |
+| 5 bare boards | $62.89 | JLCPCB's quote |
+| Parts, 28 lines | $41.08 | JLCPCB's quote |
+| Loading fee for parts it does not keep on the machine | $40.17 | JLCPCB's quote |
+| Setup, stencil, soldering, checks | $12.17 | JLCPCB's quote |
+| **Boards and assembly** | **$156.31** | JLCPCB's quote |
+| US customs duty, 35 % of the goods | $54.71 | Worked out |
+| Sales tax and a $7.52 handling fee | about $24 | Worked out |
+| Shipping | about $26 to $37 | Estimate |
+| **Delivered** | **about $260 to $270** | |
 
-- A hand-soldering charge of $3.58 may be added for the USB connector's shell.
-  The range for Standard is a $16.42 fixture fee that may or may not apply.
-- Standard also grows the board to 71 x 71.5 mm with break-off rails.
-- JLC04161H-7628 has the same layers above the ground plane as the drawn stack:
-  35 um copper, 0.2104 mm of 7628 prepreg, 15.2 um inner copper. Only the core
-  changes, 1.065 mm for 0.6 mm. In1 is solid ground under all the RF copper, so
-  the antennas and lines should behave the same. The board file still says 1.2 mm.
+- The duty, tax and fee are the rates JLCPCB charged on earlier US orders. It shows
+  them for this order only at checkout.
+- **An earlier version of this section said about $185. That was wrong:** it left out
+  duty, sales tax and the fee. The $208 estimate of 2026-12-14 left them out too.
+- **At 1.2 mm, as the board file is drawn, the estimate is about $310 to $340
+  delivered.** JLCPCB does not offer Economic assembly at 1.2 mm, and Standard costs
+  more and grows the board to 71 x 71.5 mm with break-off rails.
+- The quote is for stack JLC04161H-7628. It has the same layers above the ground
+  plane as the drawn stack: 35 um copper, 0.2104 mm of 7628 prepreg, 15.2 um inner
+  copper. Only the core changes, 1.065 mm for 0.6 mm. In1 is solid ground under all
+  the RF copper, so the antennas and lines should behave the same. The board file
+  still says 1.2 mm.
+- **Tick J1 by hand on the parts page.** JLCPCB leaves the USB connector unticked,
+  marked as difficult to assemble, and would ship the boards without it.
+
+**Placement preview, checked.** With KiCad's own angles, JLCPCB's preview showed nine
+parts turned the wrong way (U1 to U7, Q1 and J2) and the USB connector 1.5 mm too low.
+`export_fab.py` now corrects these in the placement file. The corrected file was
+uploaded again: every one sits on its pads, with pin 1 at the board's mark. J2 has no
+pin 1 mark in the preview, but the part is the same both ways round. The corrections
+belong to these LCSC part numbers; check the preview again if one is swapped.
 
 ## Sunstone: what its site shows
 
