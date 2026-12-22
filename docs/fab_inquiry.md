@@ -237,7 +237,7 @@ bill of materials are in `hardware/fab/`.
 
 | Route | Design change | What is known about cost |
 |---|---|---|
-| All FR-4, four layers, at a low-cost turnkey fab such as JLCPCB | The antennas, the 50 ohm lines and the matching structures are redesigned for FR-4. Infineon's reference no longer applies | Quoted by JLCPCB on 2026-12-22: $156.31 for 5 bare boards with 2 assembled, about $260 to $270 delivered with duty and tax. See below |
+| All FR-4, four layers, at a low-cost turnkey fab such as JLCPCB | The antennas, the 50 ohm lines and the matching structures are redesigned for FR-4. Infineon's reference no longer applies | Quoted by JLCPCB on 2026-12-22: $156.31 for 5 bare boards with 2 assembled, $252.57 delivered with duty, before coupons. See below |
 | Two-layer RO4350B at JLCPCB | The whole board is redrawn on two layers; thinnest core is 0.51 mm, so the RF copper is redesigned too | Boards from $47. Whether JLCPCB assembles Rogers boards was not established |
 | Hybrid as drawn, turnkey at PCBWay | None | Reviewed: $1,306.42 for one bare board, plus $29 assembly labour. Parts extra. Too expensive |
 
@@ -488,28 +488,38 @@ Two points for the firmware and bring-up:
 
 ### Quote (2026-12-22)
 
-**JLCPCB's price is $156.31 for 5 boards with 2 assembled, before shipping, duty
-and tax. Delivered to the US it comes to about $260 to $270.** This is JLCPCB's
-own quote, read in its desktop app after the board files, the parts list and the
-placement file were uploaded. Nothing was ordered or put in the cart. All 28 part
-lines matched and were in stock.
+**JLCPCB's price is $156.31 for 5 boards with 2 assembled, before shipping and
+duty. Its checkout page puts the delivered total at $252.57 with DHL, before any
+coupon.** Both were read in its desktop app with the corrected files (U3 enabled by
+`+3V3_D`) uploaded. All 28 part lines matched and were in stock. Nothing was ordered.
 
-| 1.6 mm, Economic assembly | Price | Source |
-|---|---|---|
-| 5 bare boards | $62.89 | JLCPCB's quote |
-| Parts, 28 lines | $41.08 | JLCPCB's quote |
-| Loading fee for parts it does not keep on the machine | $40.17 | JLCPCB's quote |
-| Setup, stencil, soldering, checks | $12.17 | JLCPCB's quote |
-| **Boards and assembly** | **$156.31** | JLCPCB's quote |
-| US customs duty, 35 % of the goods | $54.71 | Worked out |
-| Sales tax and a $7.52 handling fee | about $24 | Worked out |
-| Shipping | about $26 to $37 | Estimate |
-| **Delivered** | **about $260 to $270** | |
+| 1.6 mm, Economic assembly | Price |
+|---|---|
+| 5 bare boards | $62.89 |
+| Parts, 28 lines | $41.08 |
+| Loading fee for parts it does not keep on the machine | $40.17 |
+| Setup, stencil, soldering, checks | $12.17 |
+| **Boards and assembly** | **$156.31** |
+| Shipping, DHL, 2 to 4 business days | $34.02 |
+| US customs duty, 35 % of the goods | $54.72 |
+| Duty and tax disbursement fee | $7.52 |
+| **Delivered, before coupons** | **$252.57** |
 
-- The duty, tax and fee are the rates JLCPCB charged on earlier US orders. It shows
-  them for this order only at checkout.
-- **An earlier version of this section said about $185. That was wrong:** it left out
-  duty, sales tax and the fee. The $208 estimate of 2026-12-14 left them out too.
+- **Pick DHL.** UPS, the default, comes to $268.99 and FedEx to $268.46. Shipping
+  depends on the delivery address.
+- **One coupon per order.** JLCPCB's help page says coupons cannot be combined, and
+  that a PCB coupon and an assembly coupon are separate types. The coupon is chosen
+  on the payment page, which appears only after "Submit Order", so none has been
+  tested on this order. A $15 assembly coupon would give about $237.57. A $20 one
+  needs an order over $100, and assembly alone is $93.42, so it may not be offered;
+  if it is, about $232.57.
+- **No sales tax line is shown.** JLCPCB charged 10.25 % on earlier orders, which
+  would be about $16 here. Check the payment page for it.
+- An earlier version of this section said about $185, which left out duty and the
+  fee. The $208 estimate of 2026-12-14 left them out too. A later one said $260 to
+  $270, which included sales tax.
+- The cart holds two copies of the board. **`heartbeat_radar_fab_Y15` is the
+  corrected one. `Y14` is from before the U3 fix and should not be ordered.**
 - **At 1.2 mm, as the board file is drawn, the estimate is about $310 to $340
   delivered.** JLCPCB does not offer Economic assembly at 1.2 mm, and Standard costs
   more and grows the board to 71 x 71.5 mm with break-off rails.
